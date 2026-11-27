@@ -1,0 +1,6 @@
+@Dwar.MasterData.Api_HostAddress = http://localhost:5278
+
+GET {{Dwar.MasterData.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

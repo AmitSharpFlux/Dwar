@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window theme only; all in-app styling comes from DwarTheme (Compose Material 3). -->
+    <style name="Theme.Dwar" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F8FAFC</item>
+    </style>
+</resources>

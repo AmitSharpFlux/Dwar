@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dwar.Gateway/Dwar.Gateway.csproj" />
+    <Project Path="src/Dwar.Identity.Api/Dwar.Identity.Api.csproj" />
+    <Project Path="src/Dwar.MasterData.Api/Dwar.MasterData.Api.csproj" />
+    <Project Path="src/Dwar.Organization.Api/Dwar.Organization.Api.csproj" />
+    <Project Path="src/Dwar.Resident.Api/Dwar.Resident.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Dwar.MasterData.Api.Tests/Dwar.MasterData.Api.Tests.csproj" />
+  </Folder>
+</Solution>
