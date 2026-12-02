@@ -42,6 +42,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dwar.app.core.i18n.tr
 import com.dwar.app.feature.dropdown.ui.SearchableDropdown
 import com.dwar.app.feature.dropdown.ui.SearchablePickerDialog
 import com.dwar.app.feature.resident.viewmodel.CommunityRegistrationViewModel
@@ -66,8 +67,8 @@ fun CommunityRegistrationScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Register with a community") },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") } },
+                title = { Text(tr("Register with a community")) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Back")) } },
             )
         },
     ) { padding ->
@@ -76,35 +77,35 @@ fun CommunityRegistrationScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                "Your community administrator reviews every registration. You'll see the status on your home screen.",
+                tr("Your community administrator reviews every registration. You'll see the status on your home screen."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             state.submitError?.let {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
-                    Text(it, color = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.padding(12.dp))
+                    Text(tr(it), color = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.padding(12.dp))
                 }
             }
 
             PickerField(
-                label = "Community",
+                label = tr("Community"),
                 value = state.community?.let { "${it.communityName} · ${it.organizationName}" }.orEmpty(),
                 errorText = state.fieldErrors[RegistrationField.Community],
                 enabled = !state.isSubmitting,
                 onOpen = { pickingCommunity = true },
             )
-            FormField("First name", state.firstName, viewModel::onFirstNameChange, state.fieldErrors[RegistrationField.FirstName], !state.isSubmitting, capitalizeWords = true)
-            FormField("Last name", state.lastName, viewModel::onLastNameChange, state.fieldErrors[RegistrationField.LastName], !state.isSubmitting, capitalizeWords = true)
-            FormField("Email (optional)", state.email, viewModel::onEmailChange, state.fieldErrors[RegistrationField.Email], !state.isSubmitting, keyboardType = KeyboardType.Email)
+            FormField(tr("First name"), state.firstName, viewModel::onFirstNameChange, state.fieldErrors[RegistrationField.FirstName], !state.isSubmitting, capitalizeWords = true)
+            FormField(tr("Last name"), state.lastName, viewModel::onLastNameChange, state.fieldErrors[RegistrationField.LastName], !state.isSubmitting, capitalizeWords = true)
+            FormField(tr("Email (optional)"), state.email, viewModel::onEmailChange, state.fieldErrors[RegistrationField.Email], !state.isSubmitting, keyboardType = KeyboardType.Email)
             FormField(
-                "Phone (optional)", state.phone, viewModel::onPhoneChange, state.fieldErrors[RegistrationField.Phone], !state.isSubmitting,
+                tr("Phone (optional)"), state.phone, viewModel::onPhoneChange, state.fieldErrors[RegistrationField.Phone], !state.isSubmitting,
                 keyboardType = KeyboardType.Phone, placeholder = "+919876543210",
             )
             SearchableDropdown(
                 dropdownKey = RESIDENT_TYPE_DROPDOWN_KEY,
                 selectedValue = state.residentTypeId,
                 onValueSelected = viewModel::onResidentTypeSelected,
-                label = "Resident type",
+                label = tr("Resident type"),
                 errorText = state.fieldErrors[RegistrationField.ResidentType],
                 enabled = !state.isSubmitting,
             )
@@ -115,14 +116,14 @@ fun CommunityRegistrationScreen(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp).height(48.dp),
             ) {
                 if (state.isSubmitting) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
-                else Text("Submit registration")
+                else Text(tr("Submit registration"))
             }
         }
     }
 
     if (pickingCommunity) {
         SearchablePickerDialog(
-            title = "Choose your community",
+            title = tr("Choose your community"),
             state = communities,
             itemKey = { it.communityId },
             itemLabel = { it.communityName },
@@ -157,7 +158,7 @@ private fun FormField(
         label = { Text(label) },
         placeholder = placeholder?.let { { Text(it) } },
         isError = errorText != null,
-        supportingText = errorText?.let { { Text(it) } },
+        supportingText = errorText?.let { { Text(tr(it)) } },
         keyboardOptions = KeyboardOptions(
             keyboardType = keyboardType,
             capitalization = if (capitalizeWords) KeyboardCapitalization.Words else KeyboardCapitalization.None,
@@ -181,10 +182,10 @@ private fun PickerField(label: String, value: String, errorText: String?, enable
         readOnly = true,
         enabled = enabled,
         label = { Text(label) },
-        placeholder = { Text("Select") },
+        placeholder = { Text(tr("Select")) },
         trailingIcon = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null) },
         isError = errorText != null,
-        supportingText = errorText?.let { { Text(it) } },
+        supportingText = errorText?.let { { Text(tr(it)) } },
         interactionSource = interactions,
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),

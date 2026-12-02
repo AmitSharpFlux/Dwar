@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { authApi } from '../api/authApi'
 import { isTokenValid, useAuthStore } from '../store/authStore'
 import { Button } from '../../../design-system/components/Button'
@@ -90,6 +90,11 @@ export default function LoginPage() {
           <Button className="w-full" type="submit" disabled={isSubmitting}>
             {isSubmitting ? t('Signing in…') : t('Sign in')}
           </Button>
+          <p className="text-center text-sm">
+            <Link className="font-medium text-indigo-600 hover:text-indigo-800" to="/forgot-password">
+              {t('Forgot password?')}
+            </Link>
+          </p>
         </form>
       </section>
     </main>

@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.dwar.app.core.i18n.tr
 import com.dwar.app.core.paging.PagedSearchState
 
 /**
@@ -69,7 +70,7 @@ fun <T> SearchablePickerDialog(
                 OutlinedTextField(
                     value = state.query,
                     onValueChange = onQueryChange,
-                    placeholder = { Text("Search") },
+                    placeholder = { Text(tr("Search")) },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
@@ -77,8 +78,8 @@ fun <T> SearchablePickerDialog(
                 HorizontalDivider()
                 Box(Modifier.fillMaxWidth().heightIn(min = 120.dp, max = 400.dp)) {
                     when {
-                        state.error != null && state.items.isEmpty() -> PickerMessage(state.error, actionLabel = "Retry", onAction = onRetry)
-                        state.isEmptyResult -> PickerMessage(if (state.query.isBlank()) "Nothing to choose from yet." else "No matches for \"${state.query}\".")
+                        state.error != null && state.items.isEmpty() -> PickerMessage(tr(state.error), actionLabel = tr("Retry"), onAction = onRetry)
+                        state.isEmptyResult -> PickerMessage(if (state.query.isBlank()) tr("Nothing to choose from yet.") else tr("No matches for \"{{query}}\".", "query" to state.query))
                         state.items.isEmpty() && state.isLoading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
                         else -> LazyColumn(state = listState) {
                             items(state.items, key = itemKey) { item ->
@@ -92,7 +93,7 @@ fun <T> SearchablePickerDialog(
                             if (state.isLoading || state.error != null) {
                                 item(key = "footer") {
                                     Box(Modifier.fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
-                                        if (state.error != null) TextButton(onClick = onRetry) { Text("Couldn't load more. Retry") }
+                                        if (state.error != null) TextButton(onClick = onRetry) { Text(tr("Couldn't load more. Retry")) }
                                         else CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
                                     }
                                 }
@@ -102,8 +103,8 @@ fun <T> SearchablePickerDialog(
                 }
                 HorizontalDivider()
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.End) {
-                    if (onClear != null && selectedKey != null) TextButton(onClick = onClear) { Text("Clear") }
-                    TextButton(onClick = onDismiss) { Text("Cancel") }
+                    if (onClear != null && selectedKey != null) TextButton(onClick = onClear) { Text(tr("Clear")) }
+                    TextButton(onClick = onDismiss) { Text(tr("Cancel")) }
                 }
             }
         }
@@ -120,7 +121,7 @@ private fun PickerRow(label: String, supporting: String?, selected: Boolean, onC
             Text(label, style = MaterialTheme.typography.bodyLarge)
             if (supporting != null) Text(supporting, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (selected) Icon(Icons.Filled.Check, contentDescription = "Selected", tint = MaterialTheme.colorScheme.primary)
+        if (selected) Icon(Icons.Filled.Check, contentDescription = tr("Selected"), tint = MaterialTheme.colorScheme.primary)
     }
 }
 

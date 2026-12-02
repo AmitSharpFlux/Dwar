@@ -1,5 +1,7 @@
 export const identityEndpoints = {
   login: '/api/identity/auth/login',
+  forgotPassword: '/api/identity/auth/forgot-password',
+  resetPassword: '/api/identity/auth/reset-password',
   currentUser: '/api/identity/users/me',
   users: '/api/identity/users',
   user: (id: string) => `/api/identity/users/${id}`,

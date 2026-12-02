@@ -1,0 +1,55 @@
+{
+  "users": {
+    "manager@demo.local": "30833bc9-de91-43ac-8762-78cd46c22772",
+    "guard.heights@demo.local": "37be0729-fdad-4a6f-b35c-b2467e428006",
+    "technician@demo.local": "b51fbc55-96f6-4815-b546-f7ac2bfdf2ee",
+    "guard.gardens@demo.local": "68d91cd0-8d08-46df-a54c-ac7675a981e0",
+    "priya.sharma@demo.local": "21d6a4c9-741f-48b5-a040-1cf2a1727449",
+    "neha.sharma@demo.local": "125cbcd1-edae-469b-ae8b-19b7a1489205",
+    "arjun.verma@demo.local": "4f5b956f-9012-4259-8e3d-46df8c32cf0d",
+    "vikram.singh@demo.local": "b2cd6cf4-6f4c-41b1-9d49-d77fedd470eb",
+    "kavya.nair@demo.local": "109b5c4c-0abe-4b88-a036-870f108716f2",
+    "sunita.rao@demo.local": "eda08c56-2056-48bd-81f9-3ef1001e1c3d"
+  },
+  "roles": {
+    "manager": "767b85ab-c9ec-4f02-9e0f-582da00f1aab",
+    "technician": "0ece1156-a900-4752-b5ac-6eecff3d6156",
+    "guard": "571e48e6-e586-416b-bff3-c5dfaeb7946a",
+    "resident": "98ba6d53-52c6-42ab-a3fd-4c9ba3cae316"
+  },
+  "org": "8220cbb6-e28e-4bbb-a4d1-e68c5bed6c96",
+  "communities": {
+    "heights": "3e745cad-abd9-401e-8ff6-7b655ad97558",
+    "gardens": "e64a97f5-9318-4e69-8a8d-7a5ee7838ffe"
+  },
+  "buildings": {
+    "towerA": "f0eb8239-c7e2-43a4-b95b-daf0925ccd53",
+    "towerB": "4069dfe7-68cb-4a5b-a2a0-d76aeeb2c0ac",
+    "villas": "6e23fe84-6f66-4530-857d-793ff70f1894"
+  },
+  "units": {
+    "A-101": "4bd8785a-aba3-49b6-bc94-33812881a709",
+    "A-102": "e44316ec-5e75-447b-8c81-de90e05a6ddc",
+    "A-201": "2bb83688-1860-452e-a442-e191d9b3e4de",
+    "A-202": "41d3b947-247b-48c6-ae64-218d5e6d23ea",
+    "B-101": "2aaa8002-3e90-4cfa-b841-2a2552d131ed",
+    "B-102": "60b363e1-f306-46ee-9be7-d10bf4686685",
+    "CLUBHOUSE-1": "b7b984f0-8e7b-405e-a621-adb39d7502c9",
+    "V-01": "cccb2b00-4772-4f17-8175-d2fa72d25f23",
+    "V-02": "22f1b7fd-45cf-439a-b080-39841cca3f81"
+  },
+  "residents": {
+    "Priya Sharma": "c8dc6376-681c-43b8-9e34-d64e84d8d13f",
+    "Neha Sharma": "f2217f9e-b15d-46ef-a1ca-b053f1b86da4",
+    "Arjun Verma": "44f241d4-36fa-40d0-ba3e-89de47afca93",
+    "Vikram Singh": "0c324649-9175-4599-ae3c-2d8100594974",
+    "Kavya Nair": "43fd12f9-6d69-4652-ab0d-40b5a89a8124",
+    "Ramesh Iyer": "7eb9a9fd-441c-4705-ab78-8501824772ee",
+    "Sunita Rao": "8d461819-3258-4cc8-8ee4-8e4f4f1b58f8"
+  },
+  "departments": [
+    "DEMO-SECURITY",
+    "DEMO-MAINT",
+    "DEMO-HOUSEKEEP"
+  ]
+}

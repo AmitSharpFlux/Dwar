@@ -17,6 +17,7 @@ import { getApiErrorMessage } from '../../../api/apiClient'
 import { phoneRule } from '../../../validation/rules'
 import { t } from '../../../i18n'
 import { ApprovalBadge } from '../../../components/common/InactiveRecords/InactiveRecords'
+import { ResidentDocumentsPanel } from '../../../components/common/Files/ResidentDocumentsPanel'
 
 type UpdateRequest = Omit<ResidentRequest, 'organizationId' | 'communityId' | 'userId'>
 const transitionMessages: Record<string, string> = {
@@ -225,6 +226,17 @@ export default function ResidentFormPage() {
           </Button>
         </div>
       </form>
+      {!creating && q.data && o && c && (
+        <div className="mt-6">
+          <ResidentDocumentsPanel
+            residentId={q.data.id}
+            organizationId={o}
+            communityId={c}
+            name={q.data.firstName}
+            canEdit={has(permissions.residentsUpdate)}
+          />
+        </div>
+      )}
       {!creating && q.data && (
         <div className={`${ui.panel} mt-6 space-y-4 p-6`}>
           <h2 className="flex items-center gap-2 font-semibold">

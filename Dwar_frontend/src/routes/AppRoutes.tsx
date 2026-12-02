@@ -6,6 +6,8 @@ import { permissions } from '../features/auth/permissions'
 import { AdminLayout } from '../components/common/AdminLayout/AdminLayout'
 import { t } from '../i18n'
 const LoginPage = lazy(() => import('../features/auth/pages/LoginPage'))
+const ForgotPasswordPage = lazy(() => import('../features/auth/pages/ForgotPasswordPage'))
+const ResetPasswordPage = lazy(() => import('../features/auth/pages/ResetPasswordPage'))
 const DashboardPage = lazy(() => import('../features/dashboard/pages/DashboardPage'))
 const UserListPage = lazy(() => import('../features/users/pages/UserListPage'))
 const UserFormPage = lazy(() => import('../features/users/pages/UserFormPage'))
@@ -34,11 +36,18 @@ const ResidentReportsPage = lazy(() => import('../features/resident-reports/page
 const ActivityLogPage = lazy(() => import('../features/activity-log/pages/ActivityLogPage'))
 const UserCreatePage = lazy(() => import('../features/users/pages/UserCreatePage'))
 const ProfilePage = lazy(() => import('../features/profile/pages/ProfilePage'))
+const GateDeskPage = lazy(() => import('../features/gate/pages/GateDeskPage'))
+const GateRecordsPage = lazy(() => import('../features/gate/pages/GateRecordsPage'))
+const HelpdeskListPage = lazy(() => import('../features/helpdesk/pages/HelpdeskListPage'))
+const HelpdeskTicketPage = lazy(() => import('../features/helpdesk/pages/HelpdeskTicketPage'))
+const HelpdeskNewTicketPage = lazy(() => import('../features/helpdesk/pages/HelpdeskNewTicketPage'))
 export function AppRoutes() {
   return (
     <Suspense fallback={<div className="min-h-screen bg-slate-50 p-8 text-sm text-slate-500">{t('Loading…')}</div>}>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route element={<ProtectedRoute />}>
           <Route element={<AdminLayout />}>
             <Route element={<PermissionRoute permissions={[permissions.organizationsView]} />}>
@@ -95,6 +104,23 @@ export function AppRoutes() {
             <Route element={<PermissionRoute permissions={[permissions.residentReportsView]} />}>
               <Route path="/resident-reports" element={<ResidentReportsPage />} />
               <Route path="/activity-log" element={<ActivityLogPage />} />
+            </Route>
+            <Route element={<PermissionRoute permissions={[permissions.gateEntryManage]} />}>
+              <Route path="/gate" element={<GateDeskPage />} />
+            </Route>
+            <Route element={<PermissionRoute permissions={[permissions.gateLogsView]} />}>
+              <Route path="/gate-records" element={<GateRecordsPage />} />
+            </Route>
+            <Route
+              element={
+                <PermissionRoute any permissions={[permissions.helpdeskView, permissions.helpdeskManage, permissions.helpdeskWork]} />
+              }
+            >
+              <Route path="/helpdesk" element={<HelpdeskListPage />} />
+              <Route path="/helpdesk/:id" element={<HelpdeskTicketPage />} />
+            </Route>
+            <Route element={<PermissionRoute permissions={[permissions.helpdeskManage]} />}>
+              <Route path="/helpdesk/new" element={<HelpdeskNewTicketPage />} />
             </Route>
             <Route element={<PermissionRoute permissions={[permissions.communitiesView]} />}>
               <Route path="/communities" element={<CommunityListPage />} />

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dwar.app.core.network.ApiFailure
 import com.dwar.app.core.network.CurrentUser
+import com.dwar.app.core.push.PushRegistration
 import com.dwar.app.core.session.SessionManager
 import com.dwar.app.feature.auth.data.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -26,6 +27,7 @@ sealed interface SessionState {
 class SessionViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     sessionManager: SessionManager,
+    private val push: PushRegistration,
 ) : ViewModel() {
     private val mutableState = MutableStateFlow<SessionState>(SessionState.Restoring)
     val state: StateFlow<SessionState> = mutableState.asStateFlow()
@@ -45,7 +47,7 @@ class SessionViewModel @Inject constructor(
         mutableState.value = SessionState.Restoring
         viewModelScope.launch {
             mutableState.value = authRepository.restore().fold(
-                onSuccess = { SessionState.SignedIn(it) },
+                onSuccess = { push.sync(); SessionState.SignedIn(it) },
                 onFailure = { failure ->
                     when (failure) {
                         is ApiFailure.Network, is ApiFailure.Server -> SessionState.RestoreFailed(failure.message.orEmpty())
@@ -58,11 +60,16 @@ class SessionViewModel @Inject constructor(
 
     fun onSignedIn(user: CurrentUser) {
         mutableState.value = SessionState.SignedIn(user)
+        push.sync()
     }
 
+    /** Stops push to this phone first (it needs the session), then signs out. */
     fun logout() {
-        authRepository.logout()
-        mutableState.value = SessionState.SignedOut()
+        viewModelScope.launch {
+            push.unregister()
+            authRepository.logout()
+            mutableState.value = SessionState.SignedOut()
+        }
     }
 
     companion object {

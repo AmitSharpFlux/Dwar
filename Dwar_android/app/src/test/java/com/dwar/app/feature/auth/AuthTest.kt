@@ -131,19 +131,19 @@ class SessionViewModelTest {
     @After fun tearDown() = network.shutdown()
 
     @Test fun `restores a valid session on launch`() = runTest(main.dispatcher) {
-        val viewModel = SessionViewModel(FakeAuthRepository(restoreResult = Result.success(FakeAuthRepository.user)), network.sessionManager)
+        val viewModel = SessionViewModel(FakeAuthRepository(restoreResult = Result.success(FakeAuthRepository.user)), network.sessionManager, NoPush)
         advanceUntilIdle()
         assertTrue(viewModel.state.value is SessionState.SignedIn)
     }
 
     @Test fun `offline restore offers retry instead of signing out`() = runTest(main.dispatcher) {
-        val viewModel = SessionViewModel(FakeAuthRepository(restoreResult = Result.failure(ApiFailure.Network())), network.sessionManager)
+        val viewModel = SessionViewModel(FakeAuthRepository(restoreResult = Result.failure(ApiFailure.Network())), network.sessionManager, NoPush)
         advanceUntilIdle()
         assertTrue(viewModel.state.value is SessionState.RestoreFailed)
     }
 
     @Test fun `token expiry while signed in returns to login with a notice`() = runTest(main.dispatcher) {
-        val viewModel = SessionViewModel(FakeAuthRepository(restoreResult = Result.success(FakeAuthRepository.user)), network.sessionManager)
+        val viewModel = SessionViewModel(FakeAuthRepository(restoreResult = Result.success(FakeAuthRepository.user)), network.sessionManager, NoPush)
         advanceUntilIdle()
         network.sessionManager.expire()
         advanceUntilIdle()
@@ -154,10 +154,34 @@ class SessionViewModelTest {
 
     @Test fun `logout clears the session`() = runTest(main.dispatcher) {
         val repository = FakeAuthRepository(restoreResult = Result.success(FakeAuthRepository.user))
-        val viewModel = SessionViewModel(repository, network.sessionManager)
+        val viewModel = SessionViewModel(repository, network.sessionManager, NoPush)
         advanceUntilIdle()
         viewModel.logout()
+        advanceUntilIdle()
         assertTrue(repository.loggedOut)
         assertNotNull(viewModel.state.value as? SessionState.SignedOut)
     }
+
+    @Test fun `push is registered on sign-in and unregistered before the session is cleared`() = runTest(main.dispatcher) {
+        val repository = FakeAuthRepository(restoreResult = Result.success(FakeAuthRepository.user))
+        val events = mutableListOf<String>()
+        val push = object : com.dwar.app.core.push.PushRegistration {
+            override fun sync() { events += "sync" }
+            override fun onNewToken(token: String) = Unit
+            override suspend fun unregister() { events += if (repository.loggedOut) "unregister-too-late" else "unregister" }
+        }
+        val viewModel = SessionViewModel(repository, network.sessionManager, push)
+        advanceUntilIdle()
+        viewModel.logout()
+        advanceUntilIdle()
+        assertEquals(listOf("sync", "unregister"), events)
+        assertTrue(repository.loggedOut)
+    }
+}
+
+/** Push is not part of these tests. */
+object NoPush : com.dwar.app.core.push.PushRegistration {
+    override fun sync() = Unit
+    override fun onNewToken(token: String) = Unit
+    override suspend fun unregister() = Unit
 }

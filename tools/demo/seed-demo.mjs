@@ -121,8 +121,14 @@ const RES = ['RESIDENTS_VIEW', 'RESIDENTS_VIEW_CONTACT', 'RESIDENTS_CREATE', 'RE
 out.roles.manager = await ensureRole(admin, 'Community Manager', [
   'ORGANIZATIONS_VIEW', 'COMMUNITIES_VIEW', 'BUILDINGS_VIEW', 'BUILDINGS_CREATE', 'BUILDINGS_UPDATE', 'BUILDINGS_DEACTIVATE',
   'UNITS_VIEW', 'UNITS_CREATE', 'UNITS_UPDATE', 'UNITS_DEACTIVATE', ...RES, 'RESIDENT_REPORTS_VIEW', 'LOOKUP_VALUES_VIEW',
+  // Gate: records, daily help registry, and the gate desk (so a manager can cover the gate and handle alerts).
+  'GATE_LOGS_VIEW', 'DAILY_HELP_MANAGE', 'GATE_ENTRY_MANAGE',
+  // Helpdesk: sees and runs all tickets, and can take tickets themselves.
+  'HELPDESK_VIEW', 'HELPDESK_MANAGE', 'HELPDESK_WORK',
 ], allPerms)
-out.roles.guard = await ensureRole(admin, 'Security Guard', ['ORGANIZATIONS_VIEW', 'COMMUNITIES_VIEW', 'BUILDINGS_VIEW', 'UNITS_VIEW', 'RESIDENTS_VIEW', 'LOOKUP_VALUES_VIEW'], allPerms)
+// Maintenance staff (plumber, electrician…): work the helpdesk tickets assigned to them.
+out.roles.technician = await ensureRole(admin, 'Maintenance Staff', ['ORGANIZATIONS_VIEW', 'COMMUNITIES_VIEW', 'BUILDINGS_VIEW', 'UNITS_VIEW', 'HELPDESK_WORK'], allPerms)
+out.roles.guard = await ensureRole(admin, 'Security Guard', ['ORGANIZATIONS_VIEW', 'COMMUNITIES_VIEW', 'BUILDINGS_VIEW', 'UNITS_VIEW', 'RESIDENTS_VIEW', 'LOOKUP_VALUES_VIEW', 'GATE_ENTRY_MANAGE'], allPerms)
 // Documented resident permissions (Dwar_android/README.md) + ORGANIZATIONS_VIEW, which the Resident API needs for its organization scope check.
 out.roles.resident = await ensureRole(admin, 'Resident', ['RESIDENTS_CREATE', 'RESIDENTS_RESUBMIT', 'LOOKUP_VALUES_VIEW', 'ORGANIZATIONS_VIEW'], allPerms)
 const adminRoleId = '10000000-0000-0000-0000-000000000001'
@@ -131,6 +137,7 @@ log('3. Users (password for all: ' + PASSWORD + ')')
 const people = [
   ['manager@demo.local', out.roles.manager],
   ['guard.heights@demo.local', out.roles.guard],
+  ['technician@demo.local', out.roles.technician],
   ['guard.gardens@demo.local', out.roles.guard],
   ['priya.sharma@demo.local', out.roles.resident],
   ['neha.sharma@demo.local', out.roles.resident],
@@ -156,6 +163,9 @@ const U = out.users
 await member(admin, org.id, U['manager@demo.local'], out.roles.manager)
 await member(admin, org.id, U['manager@demo.local'], out.roles.manager, heights.id)
 await member(admin, org.id, U['manager@demo.local'], out.roles.manager, gardens.id)
+await member(admin, org.id, U['technician@demo.local'], out.roles.technician)
+await member(admin, org.id, U['technician@demo.local'], out.roles.technician, heights.id)
+await member(admin, org.id, U['technician@demo.local'], out.roles.technician, gardens.id)
 await member(admin, org.id, U['guard.heights@demo.local'], out.roles.guard)
 await member(admin, org.id, U['guard.heights@demo.local'], out.roles.guard, heights.id)
 await member(admin, org.id, U['guard.gardens@demo.local'], out.roles.guard)

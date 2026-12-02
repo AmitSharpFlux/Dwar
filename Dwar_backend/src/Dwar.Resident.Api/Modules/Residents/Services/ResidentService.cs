@@ -3,6 +3,7 @@ using Dwar.Resident.Api.Common;
 using Dwar.Resident.Api.Infrastructure.External;
 using Dwar.Resident.Api.Infrastructure.Persistence;
 using Dwar.Resident.Api.Modules.Auditing.Entities;
+using Dwar.Resident.Api.Modules.Email;
 using Dwar.Resident.Api.Modules.Notifications.Entities;
 using Dwar.Resident.Api.Modules.Residents.Dtos;
 using Dwar.Resident.Api.Modules.Residents.Entities;
@@ -11,8 +12,13 @@ using Dwar.Resident.Api.Modules.Units.Repositories;
 
 namespace Dwar.Resident.Api.Modules.Residents.Services;
 
-public sealed class ResidentService(IResidentRepository repo, IUnitRepository units, IExternalDirectory external, IUnitOfWork uow)
-    : IResidentService
+public sealed class ResidentService(
+    IResidentRepository repo,
+    IUnitRepository units,
+    IExternalDirectory external,
+    IUnitOfWork uow,
+    RegistrationEmails? emails = null
+) : IResidentService
 {
     private static readonly Guid Pending = Guid.Parse("51000000-0000-0000-0000-000000000041"),
         Approved = Guid.Parse("51000000-0000-0000-0000-000000000042"),
@@ -131,6 +137,9 @@ public sealed class ResidentService(IResidentRepository repo, IUnitRepository un
             new { status = before },
             new { status = next.Item2, reason = s.RejectionReason }
         );
+        // Decisions on a new registration are emailed (re-activation and resubmission are not).
+        if (emails is not null && before == "PENDING")
+            await emails.QueueAsync(s.Resident, next.Item2, s.RejectionReason, actor, ct);
         await uow.SaveChangesAsync(ct);
         return true;
     }
@@ -171,7 +180,15 @@ public sealed class ResidentService(IResidentRepository repo, IUnitRepository un
             CreatedBy = actor,
         };
         repo.AddAssignment(a);
-        Events(scope, scope.Resident, "resident.unit.assigned", actor, null, new { unitId = unit.Id, assignmentId = a.Id });
+        Events(
+            scope,
+            scope.Resident,
+            "resident.unit.assigned",
+            actor,
+            null,
+            new { unitId = unit.Id, assignmentId = a.Id },
+            unit.UnitNumber
+        );
         await uow.SaveChangesAsync(ct);
         return Map(a);
     }
@@ -187,13 +204,15 @@ public sealed class ResidentService(IResidentRepository repo, IUnitRepository un
         item.EndDate = DateOnly.FromDateTime(DateTime.UtcNow);
         item.UpdatedAt = DateTimeOffset.UtcNow;
         item.UpdatedBy = actor;
+        var removedUnit = await units.GetAsync(item.UnitId, o, c, false, ct, includeInactive: true);
         Events(
             item.ResidentScope,
             item.ResidentScope.Resident,
             "resident.unit.removed",
             actor,
             null,
-            new { item.UnitId, assignmentId = item.Id }
+            new { item.UnitId, assignmentId = item.Id },
+            removedUnit?.UnitNumber
         );
         await uow.SaveChangesAsync(ct);
         return true;
@@ -209,23 +228,47 @@ public sealed class ResidentService(IResidentRepository repo, IUnitRepository un
     private async Task<bool> Scope(Guid o, Guid c, CancellationToken ct) =>
         await external.OrganizationAccessibleAsync(o, ct) && await external.CommunityAccessibleAsync(c, ct);
 
-    private void Events(ResidentCommunityScope s, ResidentProfile r, string code, Guid actor, object? before, object? after)
+    /// <summary>Texts the resident sees (in their app language) for each registration and flat event.</summary>
+    private static readonly Dictionary<string, (string Title, string Message)> EventTexts = new()
+    {
+        ["resident.registration.submitted"] = ("Registration submitted", "Your registration is waiting for approval."),
+        ["resident.registration.approved"] = ("Registration approved", "Your registration was approved. Welcome!"),
+        ["resident.registration.rejected"] = ("Registration rejected", "Your registration was rejected. Reason: {{reason}}"),
+        ["resident.registration.pending"] = ("Registration resubmitted", "Your registration is waiting for review again."),
+        ["resident.registration.inactive"] = (
+            "Resident access deactivated",
+            "Your resident access was deactivated. Contact your community administrator."
+        ),
+        ["resident.unit.assigned"] = ("Flat assigned", "{{flat}} is now linked to your profile."),
+        ["resident.unit.removed"] = ("Flat removed", "{{flat}} was removed from your profile."),
+    };
+
+    private void Events(
+        ResidentCommunityScope s,
+        ResidentProfile r,
+        string code,
+        Guid actor,
+        object? before,
+        object? after,
+        string? flat = null
+    )
     {
         Audit(s, actor, code, before, after);
-        repo.AddEvent(
-            new InternalNotification
-            {
-                OrganizationId = s.OrganizationId,
-                CommunityId = s.CommunityId,
-                RecipientUserId = r.UserId,
-                EventCode = code,
-                Title = code.Replace('.', ' '),
-                Message = $"Resident {r.FirstName} {r.LastName}: {code}",
-                RelatedEntityType = "resident",
-                RelatedEntityId = r.Id,
-                CreatedBy = actor,
-            }
-        );
+        if (r.UserId is { } recipient && EventTexts.TryGetValue(code, out var text))
+            repo.AddEvent(
+                Notifications.Services.Notifications.Build(
+                    s.OrganizationId,
+                    s.CommunityId,
+                    recipient,
+                    code,
+                    text.Title,
+                    text.Message,
+                    new Dictionary<string, string> { ["reason"] = s.RejectionReason ?? string.Empty, ["flat"] = flat ?? string.Empty },
+                    "resident",
+                    r.Id,
+                    actor
+                )
+            );
         repo.AddEvent(
             new IntegrationOutbox
             {

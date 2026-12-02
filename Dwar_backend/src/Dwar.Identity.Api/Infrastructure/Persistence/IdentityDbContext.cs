@@ -1,6 +1,7 @@
 using Dwar.Identity.Api.Common;
 using Dwar.Identity.Api.Common.Authorization;
 using Dwar.Identity.Api.Modules.Auth.Entities;
+using Dwar.Identity.Api.Modules.Email;
 using Microsoft.EntityFrameworkCore;
 
 namespace Dwar.Identity.Api.Infrastructure.Persistence;
@@ -12,6 +13,8 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     public DbSet<Permission> Permissions => Set<Permission>();
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();
+    public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
+    public DbSet<EmailMessage> EmailMessages => Set<EmailMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -20,6 +23,32 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
         ConfigureBase<Permission>(modelBuilder, "permissions");
         ConfigureBase<RolePermission>(modelBuilder, "role_permissions");
         ConfigureBase<UserRole>(modelBuilder, "user_roles");
+        ConfigureBase<PasswordResetToken>(modelBuilder, "password_reset_tokens");
+        ConfigureBase<EmailMessage>(modelBuilder, "email_messages");
+        modelBuilder.Entity<PasswordResetToken>(entity =>
+        {
+            entity.Property(x => x.UserId).HasColumnName("user_id");
+            entity.Property(x => x.TokenHash).HasColumnName("token_hash").HasMaxLength(64).IsRequired();
+            entity.Property(x => x.ExpiresAt).HasColumnName("expires_at");
+            entity.Property(x => x.UsedAt).HasColumnName("used_at");
+            entity.HasIndex(x => x.TokenHash).IsUnique();
+            entity.HasIndex(x => new { x.UserId, x.CreatedAt });
+            entity.HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<EmailMessage>(entity =>
+        {
+            entity.Property(x => x.ToAddress).HasColumnName("to_address").HasMaxLength(320).IsRequired();
+            entity.Property(x => x.ToName).HasColumnName("to_name").HasMaxLength(200);
+            entity.Property(x => x.Subject).HasColumnName("subject").HasMaxLength(300).IsRequired();
+            entity.Property(x => x.HtmlBody).HasColumnName("html_body").IsRequired();
+            entity.Property(x => x.TextBody).HasColumnName("text_body").IsRequired();
+            entity.Property(x => x.Template).HasColumnName("template").HasMaxLength(100).IsRequired();
+            entity.Property(x => x.SentAt).HasColumnName("sent_at");
+            entity.Property(x => x.Attempts).HasColumnName("attempts").HasDefaultValue(0);
+            entity.Property(x => x.NextAttemptAt).HasColumnName("next_attempt_at");
+            entity.Property(x => x.LastError).HasColumnName("last_error").HasMaxLength(2000);
+            entity.HasIndex(x => new { x.SentAt, x.NextAttemptAt }).HasFilter("sent_at IS NULL").HasDatabaseName("ix_email_messages_pending");
+        });
 
         modelBuilder.Entity<User>(entity =>
         {

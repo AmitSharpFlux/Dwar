@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.dwar.app.core.designsystem.DwarColors
+import com.dwar.app.core.i18n.tr
 
 /**
  * Shows a Community approval status. The codes are the fixed workflow states enforced by the
@@ -19,10 +20,10 @@ import com.dwar.app.core.designsystem.DwarColors
 @Composable
 fun ApprovalStatusChip(statusCode: String, modifier: Modifier = Modifier) {
     val (label, container, content) = when (statusCode.uppercase()) {
-        "PENDING" -> Triple("Pending review", DwarColors.PendingContainer, DwarColors.PendingContent)
-        "APPROVED" -> Triple("Approved", DwarColors.ApprovedContainer, DwarColors.ApprovedContent)
-        "REJECTED" -> Triple("Rejected", DwarColors.RejectedContainer, DwarColors.RejectedContent)
-        "INACTIVE" -> Triple("Inactive", DwarColors.InactiveContainer, DwarColors.InactiveContent)
+        "PENDING" -> Triple(tr("Pending review"), DwarColors.PendingContainer, DwarColors.PendingContent)
+        "APPROVED" -> Triple(tr("Approved"), DwarColors.ApprovedContainer, DwarColors.ApprovedContent)
+        "REJECTED" -> Triple(tr("Rejected"), DwarColors.RejectedContainer, DwarColors.RejectedContent)
+        "INACTIVE" -> Triple(tr("Inactive"), DwarColors.InactiveContainer, DwarColors.InactiveContent)
         else -> Triple(statusCode, DwarColors.InactiveContainer, DwarColors.InactiveContent)
     }
     StatusPill(label, container, content, modifier)

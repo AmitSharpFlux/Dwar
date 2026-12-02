@@ -17,7 +17,16 @@ public sealed class UsersController(IUserService service, IAuthService auth) : C
     [HttpPost, Authorize(Policy = "USERS_CREATE")]
     public async Task<ActionResult<ApiResponse<UserDto>>> Create(UserCreateDto request, CancellationToken ct)
     {
-        var registered = await auth.RegisterAsync(new RegisterRequestDto { Email = request.Email, Password = request.Password }, ct);
+        var registered = await auth.RegisterAsync(
+            new RegisterRequestDto
+            {
+                Email = request.Email,
+                Password = request.Password,
+                Language = request.Language,
+            },
+            ct,
+            createdByAdmin: true
+        );
         if (registered is null)
             return Conflict(ApiResponse<UserDto>.Fail("An account with this email already exists."));
         var skipped = 0;

@@ -10,13 +10,15 @@ using Dwar.Identity.Api.Modules.Roles.Repositories;
 using Dwar.Identity.Api.Modules.Roles.Services;
 using Dwar.Identity.Api.Modules.Users.Repositories;
 using Dwar.Identity.Api.Modules.Users.Services;
+using Dwar.Identity.Api.Modules.Email;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Dwar.Identity.Api.Infrastructure.DependencyInjection;
 
 public static class ServiceRegistration
 {
-    public static IServiceCollection AddIdentityModule(this IServiceCollection services)
+    public static IServiceCollection AddIdentityModule(this IServiceCollection services, IConfiguration? configuration = null)
     {
         services.AddScoped<IAuthRepository, AuthRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -32,6 +34,17 @@ public static class ServiceRegistration
         services.AddKeyedScoped<IDropdownProvider, UserDropdownProvider>("users");
         services.AddKeyedScoped<IDropdownProvider, PermissionDropdownProvider>("permissions");
         services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+        // Email: SMTP when Email:Host is set, otherwise saved as .eml files in Email:PickupFolder.
+        var email = configuration?.GetSection("Email").Get<EmailOptions>() ?? new EmailOptions();
+        services.AddSingleton(email);
+        if (email.SmtpConfigured)
+            services.AddSingleton<IEmailTransport, SmtpEmailTransport>();
+        else
+            services.AddSingleton<IEmailTransport, PickupFolderEmailTransport>();
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddScoped<AccountEmails>();
+        services.AddScoped<PasswordResetService>();
+        services.AddHostedService<EmailWorker>();
         return services;
     }
 }

@@ -4,7 +4,9 @@ const path = require('path')
 require('child_process').execSync('node collect-keys.cjs', { cwd: __dirname, stdio: 'ignore' })
 const keys = JSON.parse(fs.readFileSync(path.join(__dirname, 'all-keys.json'), 'utf8'))
 const ignore = new Set(['USERS_CREATE', 'USERS_VIEW', 'sub', 'units', 'departments', 'actions', 'available-communities', 'community-registrations',
-  'registration-status', 'resident-profile', '[API ERROR] ', 'Healthy'])
+  'registration-status', 'resident-profile', '[API ERROR] ', 'Healthy',
+  // gate route segments and test fixture text picked up from backend sources
+  'alerts', 'daily-help', 'passes', 'read-all', 'unread-count', 'vehicles', 'visits', 'Tower A · A-101'])
 function load(file) {
   const src = fs.readFileSync(file, 'utf8').replace(/^\/\*.*\*\/\n/, '').replace(/^\/\/.*\n/gm, '')
   const body = src.slice(src.indexOf('{'), src.lastIndexOf('}') + 1)

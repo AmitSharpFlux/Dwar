@@ -24,3 +24,16 @@ Release: `./gradlew :app:assembleRelease -Pdwar.gatewayUrl=https://<your-gateway
 - `feature/auth`, `feature/dropdown`, `feature/resident` — each split into `data/` (repository),
   `viewmodel/` and `ui/`. Screens never call Retrofit directly.
 - `feature/dropdown/ui/SearchableDropdown` — the one reusable dropdown for `/api/masterdata/dropdowns/{key}`.
+
+## Push notifications (Firebase)
+Notifications are written by the Resident API in the language chosen in the app (English, मराठी, हिंदी); the app
+registers its Firebase token and language after sign-in and again whenever the language changes.
+1. Firebase console → project settings → add an Android app with package `com.dwar.app` → download
+   `google-services.json` to `Dwar_android/app/google-services.json` and rebuild. Without the file the app still builds;
+   push is just off.
+2. Firebase console → project settings → Service accounts → "Generate new private key" → save it outside git (e.g.
+   `Dwar_backend/secrets/firebase-service-account.json`) and point the Resident API at it:
+   `dotnet user-secrets set "Firebase:CredentialsPath" "<full path to the json>" --project src/Dwar.Resident.Api`
+   (or set the environment variable `Firebase__CredentialsJson` to the file's content on a server). Restart the API.
+Both files are git-ignored. Texts: `Dwar_backend/src/Dwar.Resident.Api/Localization/notification-texts.json`
+(run `node tools/i18n/export-android.cjs` after editing).

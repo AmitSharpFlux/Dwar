@@ -2,6 +2,7 @@ package com.dwar.app.feature.auth.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.dwar.app.core.i18n.AppText
 import com.dwar.app.core.network.CurrentUser
 import com.dwar.app.core.network.userMessage
 import com.dwar.app.feature.auth.data.AuthRepository
@@ -21,6 +22,10 @@ data class LoginUiState(
     val isSubmitting: Boolean = false,
     val errorMessage: String? = null,
     val signedInUser: CurrentUser? = null,
+    /** Forgot-password dialog: sending, sent (English message to show), or an error. */
+    val resetSending: Boolean = false,
+    val resetSent: Boolean = false,
+    val resetError: String? = null,
 )
 
 @HiltViewModel
@@ -54,6 +59,23 @@ class LoginViewModel @Inject constructor(
                 .onFailure { failure -> mutableState.update { it.copy(isSubmitting = false, errorMessage = failure.userMessage) } }
         }
     }
+
+    fun forgotPassword(email: String) {
+        val address = email.trim()
+        if (!EMAIL_PATTERN.matches(address)) {
+            mutableState.update { it.copy(resetError = "Enter a valid email address.") }
+            return
+        }
+        if (mutableState.value.resetSending) return
+        mutableState.update { it.copy(resetSending = true, resetError = null) }
+        viewModelScope.launch {
+            authRepository.forgotPassword(address, AppText.language.code)
+                .onSuccess { mutableState.update { it.copy(resetSending = false, resetSent = true) } }
+                .onFailure { failure -> mutableState.update { it.copy(resetSending = false, resetError = failure.userMessage) } }
+        }
+    }
+
+    fun onResetDialogClosed() = mutableState.update { it.copy(resetSending = false, resetSent = false, resetError = null) }
 
     fun onSignedInHandled() = mutableState.update { it.copy(signedInUser = null) }
 

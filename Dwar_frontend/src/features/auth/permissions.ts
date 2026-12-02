@@ -41,4 +41,10 @@ export const permissions = {
   residentsApprove: 'RESIDENTS_APPROVE',
   residentsReject: 'RESIDENTS_REJECT',
   residentReportsView: 'RESIDENT_REPORTS_VIEW',
+  gateEntryManage: 'GATE_ENTRY_MANAGE',
+  gateLogsView: 'GATE_LOGS_VIEW',
+  dailyHelpManage: 'DAILY_HELP_MANAGE',
+  helpdeskView: 'HELPDESK_VIEW',
+  helpdeskManage: 'HELPDESK_MANAGE',
+  helpdeskWork: 'HELPDESK_WORK',
 } as const

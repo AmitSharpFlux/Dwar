@@ -48,3 +48,11 @@ Thumbs.db
 
 # Test results
 TestResults/
+
+# Firebase keys (add locally, never commit)
+Dwar_android/app/google-services.json
+**/firebase-service-account*.json
+Dwar_backend/secrets/
+
+# Uploaded files and saved test emails (local storage)
+**/App_Data/

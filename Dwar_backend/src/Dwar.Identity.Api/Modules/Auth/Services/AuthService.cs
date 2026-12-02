@@ -10,10 +10,12 @@ public sealed class AuthService(
     IAuthRepository repository,
     IUnitOfWork unitOfWork,
     IPasswordHasher<User> passwordHasher,
-    IJwtTokenService jwt
+    IJwtTokenService jwt,
+    AccountEmails? emails = null,
+    PasswordResetService? resets = null
 ) : IAuthService
 {
-    public async Task<RegisteredUserDto?> RegisterAsync(RegisterRequestDto request, CancellationToken ct)
+    public async Task<RegisteredUserDto?> RegisterAsync(RegisterRequestDto request, CancellationToken ct, bool createdByAdmin = false)
     {
         var email = request.Email.Trim().ToLowerInvariant();
         if (await repository.EmailExistsAsync(email, ct))
@@ -22,6 +24,15 @@ public sealed class AuthService(
         user.PasswordHash = passwordHasher.HashPassword(user, request.Password);
         repository.Add(user);
         await unitOfWork.SaveChangesAsync(ct);
+        // Sent after the account exists, so a mail problem never blocks sign-up; the email worker retries failures.
+        if (emails is not null)
+        {
+            if (createdByAdmin && resets is not null)
+                emails.AccountCreated(user.Email, request.Language, resets.NewInviteToken(user.Id));
+            else
+                emails.Welcome(user.Email, request.Language);
+            await unitOfWork.SaveChangesAsync(ct);
+        }
         return new(user.Id, user.Email);
     }
 

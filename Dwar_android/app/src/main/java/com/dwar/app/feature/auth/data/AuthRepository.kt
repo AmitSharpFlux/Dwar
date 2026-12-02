@@ -4,6 +4,7 @@ import com.dwar.app.core.network.ApiCallExecutor
 import com.dwar.app.core.network.ApiFailure
 import com.dwar.app.core.network.CurrentUser
 import com.dwar.app.core.network.DwarApi
+import com.dwar.app.core.network.ForgotPasswordRequest
 import com.dwar.app.core.network.LoginRequest
 import com.dwar.app.core.network.resultOf
 import com.dwar.app.core.session.Session
@@ -15,6 +16,10 @@ interface AuthRepository {
     /** Restores a saved, unexpired session by loading the current user. */
     suspend fun restore(): Result<CurrentUser>
     fun logout()
+
+    /** Asks for a password-reset email in the app language. Succeeds whether or not the address has an account. */
+    suspend fun forgotPassword(email: String, language: String): Result<Unit> =
+        Result.failure(ApiFailure.Rejected("Password reset is not available."))
 }
 
 class AuthRepositoryImpl @Inject constructor(
@@ -44,4 +49,9 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override fun logout() = sessionManager.end()
+
+    override suspend fun forgotPassword(email: String, language: String): Result<Unit> = resultOf {
+        executor.execute { api.forgotPassword(ForgotPasswordRequest(email.trim(), language)) }
+        Unit
+    }
 }

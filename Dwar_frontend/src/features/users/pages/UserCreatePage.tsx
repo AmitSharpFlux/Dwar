@@ -9,7 +9,7 @@ import { useToast } from '../../../components/common/Toast/useToast'
 import { getApiErrorMessage } from '../../../api/apiClient'
 import { ui } from '../../../design-system/tokens'
 import { passwordRule } from '../../../validation/rules'
-import { t } from '../../../i18n'
+import i18n, { t } from '../../../i18n'
 
 export default function UserCreatePage() {
   const navigate = useNavigate()
@@ -33,7 +33,7 @@ export default function UserCreatePage() {
       showError(t('The passwords do not match.'))
       return
     }
-    create.mutate({ email: String(form.get('email') ?? '').trim(), password, roleIds })
+    create.mutate({ email: String(form.get('email') ?? '').trim(), password, roleIds, language: i18n.language })
   }
   return (
     <section className="max-w-3xl">
@@ -43,6 +43,9 @@ export default function UserCreatePage() {
       <h1 className="mt-4 text-2xl font-bold">{t('Create user')}</h1>
       <p className="mt-1 text-sm text-slate-600">
         {t('Share the temporary password with the user securely; they sign in with their email.')}
+      </p>
+      <p className="mt-1 text-sm text-slate-600">
+        {t('They also get an email with a link to choose their own password (valid for 72 hours).')}
       </p>
       <form className={`${ui.panel} mt-6 space-y-5 p-6`} onSubmit={submit}>
         <label className="block text-sm font-medium">

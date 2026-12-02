@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dwar.app.core.i18n.tr
 import com.dwar.app.feature.dropdown.viewmodel.DropdownViewModel
 
 /**
@@ -31,7 +32,7 @@ fun SearchableDropdown(
     onValueSelected: (String?) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
-    placeholder: String = "Select",
+    placeholder: String? = null,
     errorText: String? = null,
     enabled: Boolean = true,
 ) {
@@ -53,10 +54,10 @@ fun SearchableDropdown(
         readOnly = true,
         enabled = enabled,
         label = { Text(label) },
-        placeholder = { Text(placeholder) },
+        placeholder = { Text(placeholder ?: tr("Select")) },
         trailingIcon = { Icon(Icons.Filled.ArrowDropDown, contentDescription = null) },
         isError = errorText != null,
-        supportingText = errorText?.let { { Text(it) } },
+        supportingText = errorText?.let { { Text(tr(it)) } },
         interactionSource = interactions,
         singleLine = true,
         modifier = modifier.fillMaxWidth(),

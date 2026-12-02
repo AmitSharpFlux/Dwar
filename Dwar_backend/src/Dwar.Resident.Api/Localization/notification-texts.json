@@ -1,0 +1,279 @@
+{
+  "_comment": "Push and in-app notification texts. Keys are the English text; {{name}} placeholders must stay unchanged. Values that are also keys here (e.g. visitor types) are translated too. Used by the Resident API (embedded) and merged into the Android app by tools/i18n/export-android.cjs.",
+  "Parcel left at the gate": {
+    "mr": "पार्सल गेटवर ठेवले",
+    "hi": "पार्सल गेट पर रखा गया"
+  },
+  "A delivery from {{who}} for {{flat}} is at the gate. Collection code: {{code}}.": {
+    "mr": "{{flat}} साठी {{who}} कडून आलेली डिलिव्हरी गेटवर आहे. कलेक्शन कोड: {{code}}.",
+    "hi": "{{flat}} के लिए {{who}} की डिलीवरी गेट पर है. कलेक्शन कोड: {{code}}."
+  },
+  "{{type}} at the gate": {
+    "mr": "गेटवर {{type}}",
+    "hi": "गेट पर {{type}}"
+  },
+  "{{who}} is at the gate for {{flat}}. Approve or deny entry.": {
+    "mr": "{{who}} {{flat}} साठी गेटवर आहेत. प्रवेश मंजूर करा किंवा नाकारा.",
+    "hi": "{{who}} {{flat}} के लिए गेट पर हैं. प्रवेश स्वीकृत करें या मना करें."
+  },
+  "Visitor entered": {
+    "mr": "अभ्यागत आत आले",
+    "hi": "आगंतुक अंदर आए"
+  },
+  "{{name}} entered for {{flat}}.": {
+    "mr": "{{name}} {{flat}} साठी आत आले.",
+    "hi": "{{name}} {{flat}} के लिए अंदर आए."
+  },
+  "{{name}} entered for {{flat}} with your pre-approval.": {
+    "mr": "{{name}} तुमच्या पूर्व-मंजुरीने {{flat}} साठी आत आले.",
+    "hi": "{{name}} आपकी पूर्व-स्वीकृति से {{flat}} के लिए अंदर आए."
+  },
+  "Visitor left": {
+    "mr": "अभ्यागत बाहेर गेले",
+    "hi": "आगंतुक चले गए"
+  },
+  "{{name}} left ({{flat}}).": {
+    "mr": "{{name}} बाहेर गेले ({{flat}}).",
+    "hi": "{{name}} चले गए ({{flat}})."
+  },
+  "Parcel collected": {
+    "mr": "पार्सल घेतले",
+    "hi": "पार्सल ले लिया गया"
+  },
+  "The parcel from {{who}} for {{flat}} was collected.": {
+    "mr": "{{flat}} साठी {{who}} कडून आलेले पार्सल घेतले गेले.",
+    "hi": "{{flat}} के लिए {{who}} का पार्सल ले लिया गया."
+  },
+  "Visitor approved": {
+    "mr": "अभ्यागत मंजूर",
+    "hi": "आगंतुक स्वीकृत"
+  },
+  "Visitor denied": {
+    "mr": "अभ्यागत नाकारला",
+    "hi": "आगंतुक को मना किया गया"
+  },
+  "{{name}} was approved for {{flat}} by another member of your flat.": {
+    "mr": "तुमच्या फ्लॅटमधील दुसऱ्या सदस्याने {{flat}} साठी {{name}} यांना मंजुरी दिली.",
+    "hi": "आपके फ़्लैट के किसी अन्य सदस्य ने {{flat}} के लिए {{name}} को स्वीकृति दी."
+  },
+  "{{name}} was denied for {{flat}} by another member of your flat.": {
+    "mr": "तुमच्या फ्लॅटमधील दुसऱ्या सदस्याने {{flat}} साठी {{name}} यांना नकार दिला.",
+    "hi": "आपके फ़्लैट के किसी अन्य सदस्य ने {{flat}} के लिए {{name}} को मना किया."
+  },
+  "Daily help entered": {
+    "mr": "घरकामगार आत आले",
+    "hi": "घरेलू सहायक अंदर आए"
+  },
+  "Daily help left": {
+    "mr": "घरकामगार बाहेर गेले",
+    "hi": "घरेलू सहायक चले गए"
+  },
+  "{{name}} entered at {{time}}.": {
+    "mr": "{{name}} {{time}} वाजता आत आले.",
+    "hi": "{{name}} {{time}} बजे अंदर आए."
+  },
+  "{{name}} left at {{time}}.": {
+    "mr": "{{name}} {{time}} वाजता बाहेर गेले.",
+    "hi": "{{name}} {{time}} बजे चले गए."
+  },
+  "Security is responding": {
+    "mr": "सुरक्षा प्रतिसाद देत आहे",
+    "hi": "सुरक्षा जवाब दे रही है"
+  },
+  "Security has seen your alert and is on the way.": {
+    "mr": "सुरक्षेने तुमचा अलर्ट पाहिला आहे आणि ते येत आहेत.",
+    "hi": "सुरक्षा ने आपका अलर्ट देख लिया है और वे आ रहे हैं."
+  },
+  "Alert resolved": {
+    "mr": "अलर्ट निकाली काढला",
+    "hi": "अलर्ट का समाधान हुआ"
+  },
+  "Security marked your alert as resolved.": {
+    "mr": "सुरक्षेने तुमचा अलर्ट निकाली काढल्याचे नोंदवले.",
+    "hi": "सुरक्षा ने आपके अलर्ट को समाधान हुआ चिह्नित किया."
+  },
+  "Registration submitted": {
+    "mr": "नोंदणी सादर केली",
+    "hi": "पंजीकरण जमा किया गया"
+  },
+  "Your registration is waiting for approval.": {
+    "mr": "तुमची नोंदणी मंजुरीच्या प्रतीक्षेत आहे.",
+    "hi": "आपका पंजीकरण स्वीकृति की प्रतीक्षा में है."
+  },
+  "Registration approved": {
+    "mr": "नोंदणी मंजूर",
+    "hi": "पंजीकरण स्वीकृत"
+  },
+  "Your registration was approved. Welcome!": {
+    "mr": "तुमची नोंदणी मंजूर झाली. स्वागत आहे!",
+    "hi": "आपका पंजीकरण स्वीकृत हो गया. स्वागत है!"
+  },
+  "Registration rejected": {
+    "mr": "नोंदणी नाकारली",
+    "hi": "पंजीकरण अस्वीकृत"
+  },
+  "Your registration was rejected. Reason: {{reason}}": {
+    "mr": "तुमची नोंदणी नाकारली गेली. कारण: {{reason}}",
+    "hi": "आपका पंजीकरण अस्वीकृत हुआ. कारण: {{reason}}"
+  },
+  "Registration resubmitted": {
+    "mr": "नोंदणी पुन्हा सादर केली",
+    "hi": "पंजीकरण पुनः जमा किया गया"
+  },
+  "Your registration is waiting for review again.": {
+    "mr": "तुमची नोंदणी पुन्हा पुनरावलोकनाच्या प्रतीक्षेत आहे.",
+    "hi": "आपका पंजीकरण फिर से समीक्षा की प्रतीक्षा में है."
+  },
+  "Resident access deactivated": {
+    "mr": "रहिवासी प्रवेश निष्क्रिय",
+    "hi": "निवासी पहुँच निष्क्रिय"
+  },
+  "Your resident access was deactivated. Contact your community administrator.": {
+    "mr": "तुमचा रहिवासी प्रवेश निष्क्रिय केला आहे. तुमच्या सोसायटी प्रशासकाशी संपर्क करा.",
+    "hi": "आपकी निवासी पहुँच निष्क्रिय कर दी गई है. अपने सोसायटी प्रशासक से संपर्क करें."
+  },
+  "Flat assigned": {
+    "mr": "फ्लॅट दिला",
+    "hi": "फ़्लैट दिया गया"
+  },
+  "{{flat}} is now linked to your profile.": {
+    "mr": "{{flat}} आता तुमच्या प्रोफाइलशी जोडला आहे.",
+    "hi": "{{flat}} अब आपकी प्रोफ़ाइल से जुड़ा है."
+  },
+  "Flat removed": {
+    "mr": "फ्लॅट काढला",
+    "hi": "फ़्लैट हटाया गया"
+  },
+  "{{flat}} was removed from your profile.": {
+    "mr": "{{flat}} तुमच्या प्रोफाइलमधून काढला.",
+    "hi": "{{flat}} आपकी प्रोफ़ाइल से हटाया गया."
+  },
+  "Guest": {
+    "mr": "पाहुणे",
+    "hi": "मेहमान"
+  },
+  "Delivery": {
+    "mr": "डिलिव्हरी",
+    "hi": "डिलीवरी"
+  },
+  "Cab": {
+    "mr": "कॅब",
+    "hi": "कैब"
+  },
+  "Service": {
+    "mr": "सेवा",
+    "hi": "सेवा"
+  },
+  "Hello {{name}},": {
+    "mr": "नमस्कार {{name}},",
+    "hi": "नमस्ते {{name}},"
+  },
+  "You can now use the Dwar app to approve visitors, create gate passes and manage your daily help.": {
+    "mr": "आता तुम्ही Dwar ॲप वापरून अभ्यागतांना मंजुरी देऊ शकता, गेट पास तयार करू शकता आणि तुमची दैनंदिन मदत व्यवस्थापित करू शकता.",
+    "hi": "अब आप Dwar ऐप से आगंतुकों को स्वीकृति दे सकते हैं, गेट पास बना सकते हैं और अपनी दैनिक सहायता संभाल सकते हैं."
+  },
+  "You can correct your details and submit the registration again from the Dwar app.": {
+    "mr": "तुम्ही Dwar ॲपमधून तुमची माहिती दुरुस्त करून नोंदणी पुन्हा सादर करू शकता.",
+    "hi": "आप Dwar ऐप से अपनी जानकारी सुधारकर पंजीकरण फिर से जमा कर सकते हैं."
+  },
+  "Open Dwar": {
+    "mr": "Dwar उघडा",
+    "hi": "Dwar खोलें"
+  },
+  "You received this email because you registered as a resident on Dwar.": {
+    "mr": "तुम्ही Dwar वर रहिवासी म्हणून नोंदणी केली असल्यामुळे तुम्हाला हा ईमेल मिळाला आहे.",
+    "hi": "आपको यह ईमेल इसलिए मिला क्योंकि आपने Dwar पर निवासी के रूप में पंजीकरण किया है."
+  },
+  "New complaint #{{number}}": {
+    "mr": "नवीन तक्रार #{{number}}",
+    "hi": "नई शिकायत #{{number}}"
+  },
+  "{{flat}}: {{title}}": {
+    "mr": "{{flat}}: {{title}}",
+    "hi": "{{flat}}: {{title}}"
+  },
+  "Complaint #{{number}} assigned to you": {
+    "mr": "तक्रार #{{number}} तुमच्याकडे सोपवली",
+    "hi": "शिकायत #{{number}} आपको सौंपी गई"
+  },
+  "Complaint #{{number}} assigned": {
+    "mr": "तक्रार #{{number}} सोपवली",
+    "hi": "शिकायत #{{number}} सौंपी गई"
+  },
+  "A staff member is looking into: {{title}}": {
+    "mr": "एक कर्मचारी याकडे लक्ष देत आहे: {{title}}",
+    "hi": "एक कर्मचारी इसे देख रहे हैं: {{title}}"
+  },
+  "Complaint #{{number}}: {{status}}": {
+    "mr": "तक्रार #{{number}}: {{status}}",
+    "hi": "शिकायत #{{number}}: {{status}}"
+  },
+  "Complaint #{{number}} resolved": {
+    "mr": "तक्रार #{{number}} सोडवली",
+    "hi": "शिकायत #{{number}} हल हुई"
+  },
+  "Please confirm the fix, or reopen it within 7 days if the problem is still there: {{title}}": {
+    "mr": "दुरुस्तीची खात्री करा, किंवा समस्या अजूनही असल्यास 7 दिवसांत पुन्हा उघडा: {{title}}",
+    "hi": "कृपया सुधार की पुष्टि करें, या समस्या बनी हो तो 7 दिनों में फिर से खोलें: {{title}}"
+  },
+  "New reply on complaint #{{number}}": {
+    "mr": "तक्रार #{{number}} वर नवीन उत्तर",
+    "hi": "शिकायत #{{number}} पर नया जवाब"
+  },
+  "Resident replied on complaint #{{number}}": {
+    "mr": "रहिवाशाने तक्रार #{{number}} वर उत्तर दिले",
+    "hi": "निवासी ने शिकायत #{{number}} पर जवाब दिया"
+  },
+  "Complaint #{{number}} reopened": {
+    "mr": "तक्रार #{{number}} पुन्हा उघडली",
+    "hi": "शिकायत #{{number}} फिर से खोली गई"
+  },
+  "Complaint #{{number}} closed": {
+    "mr": "तक्रार #{{number}} बंद",
+    "hi": "शिकायत #{{number}} बंद"
+  },
+  "Complaint #{{number}} rated {{rating}}/5": {
+    "mr": "तक्रार #{{number}} ला {{rating}}/5 रेटिंग",
+    "hi": "शिकायत #{{number}} को {{rating}}/5 रेटिंग"
+  },
+  "{{title}}": {
+    "mr": "{{title}}",
+    "hi": "{{title}}"
+  },
+  "Common area": {
+    "mr": "सामायिक जागा",
+    "hi": "साझा क्षेत्र"
+  },
+  "Open": {
+    "mr": "उघडी",
+    "hi": "खुली"
+  },
+  "In progress": {
+    "mr": "काम सुरू",
+    "hi": "काम जारी"
+  },
+  "On hold": {
+    "mr": "थांबवले",
+    "hi": "रोका गया"
+  },
+  "Resolved": {
+    "mr": "सोडवली",
+    "hi": "हल हुई"
+  },
+  "Closed": {
+    "mr": "बंद",
+    "hi": "बंद"
+  },
+  "Cancelled": {
+    "mr": "रद्द",
+    "hi": "रद्द"
+  },
+  "Your complaint \"{{title}}\" ({{flat}}) was marked as resolved.": {
+    "mr": "तुमची तक्रार \"{{title}}\" ({{flat}}) सोडवली म्हणून नोंदवली गेली.",
+    "hi": "आपकी शिकायत \"{{title}}\" ({{flat}}) को हल के रूप में चिह्नित किया गया."
+  },
+  "You received this email because you raised a complaint on Dwar.": {
+    "mr": "तुम्ही Dwar वर तक्रार नोंदवल्यामुळे तुम्हाला हा ईमेल मिळाला आहे.",
+    "hi": "आपको यह ईमेल इसलिए मिला क्योंकि आपने Dwar पर शिकायत की थी."
+  }
+}

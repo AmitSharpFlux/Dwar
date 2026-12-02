@@ -25,6 +25,37 @@ const navigationItems = [
     ),
   },
   {
+    to: '/gate',
+    label: 'Gate desk',
+    icon: (
+      <Icon>
+        <path d="M4 21V8l8-5 8 5v13" />
+        <path d="M9 21v-7h6v7" />
+      </Icon>
+    ),
+  },
+  {
+    to: '/gate-records',
+    label: 'Gate records',
+    icon: (
+      <Icon>
+        <path d="M9 4h6l1 2h3v15H5V6h3l1-2Z" />
+        <path d="M9 11h6M9 15h6" />
+      </Icon>
+    ),
+  },
+  {
+    to: '/helpdesk',
+    label: 'Helpdesk',
+    icon: (
+      <Icon>
+        <path d="M4 13a8 8 0 0 1 16 0" />
+        <path d="M4 13v3a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2ZM20 13v3a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2Z" />
+        <path d="M17 18a5 5 0 0 1-5 3" />
+      </Icon>
+    ),
+  },
+  {
     to: '/memberships',
     label: 'Memberships',
     icon: (
@@ -171,6 +202,10 @@ export function AdminLayout() {
     if (item.to === '/residents') return hasPermission(permissions.residentsView)
     if (item.to === '/resident-reports') return hasPermission(permissions.residentReportsView)
     if (item.to === '/activity-log') return hasPermission(permissions.residentReportsView)
+    if (item.to === '/gate') return hasPermission(permissions.gateEntryManage)
+    if (item.to === '/gate-records') return hasPermission(permissions.gateLogsView)
+    if (item.to === '/helpdesk')
+      return hasPermission(permissions.helpdeskView) || hasPermission(permissions.helpdeskManage) || hasPermission(permissions.helpdeskWork)
     if (item.to === '/communities') return hasPermission(permissions.communitiesView)
     if (item.to === '/memberships') return hasPermission(permissions.organizationsView) && hasPermission(permissions.organizationsUpdate)
     if (item.to === '/organizations') return hasPermission(permissions.organizationsView)
@@ -180,7 +215,9 @@ export function AdminLayout() {
   })
   const currentPage =
     (location.pathname.startsWith('/profile') ? 'My profile' : undefined) ??
-    navigation.find((item) => (item.to === '/' ? location.pathname === '/' : location.pathname.startsWith(item.to)))?.label ??
+    navigation.find((item) =>
+      item.to === '/' ? location.pathname === '/' : location.pathname === item.to || location.pathname.startsWith(item.to + '/'),
+    )?.label ??
     'Administration'
   const signOut = () => {
     clearContext()
