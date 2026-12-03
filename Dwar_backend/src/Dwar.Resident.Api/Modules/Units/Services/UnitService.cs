@@ -51,6 +51,7 @@ public sealed class UnitService(IUnitRepository repo, IBuildingRepository buildi
             BuildingId = r.BuildingId,
             UnitNumber = n,
             FloorNumber = r.FloorNumber?.Trim(),
+            AreaSqFt = r.AreaSqFt,
             UnitTypeId = r.UnitTypeId!.Value,
             OccupancyStatusId = r.OccupancyStatusId!.Value,
             CreatedBy = actor,
@@ -71,6 +72,7 @@ public sealed class UnitService(IUnitRepository repo, IBuildingRepository buildi
         x.BuildingId = r.BuildingId;
         x.UnitNumber = n;
         x.FloorNumber = r.FloorNumber?.Trim();
+        x.AreaSqFt = r.AreaSqFt;
         x.UnitTypeId = r.UnitTypeId!.Value;
         x.OccupancyStatusId = r.OccupancyStatusId!.Value;
         x.UpdatedAt = DateTimeOffset.UtcNow;
@@ -135,6 +137,7 @@ public sealed class UnitService(IUnitRepository repo, IBuildingRepository buildi
             x.FloorNumber,
             x.UnitTypeId,
             x.OccupancyStatusId,
-            x.IsActive
+            x.IsActive,
+            x.AreaSqFt
         );
 }

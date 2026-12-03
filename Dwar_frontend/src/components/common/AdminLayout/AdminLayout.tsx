@@ -56,6 +56,16 @@ const navigationItems = [
     ),
   },
   {
+    to: '/billing',
+    label: 'Billing',
+    icon: (
+      <Icon>
+        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
+        <path d="M9 8h6M9 12h6M9 16h3" />
+      </Icon>
+    ),
+  },
+  {
     to: '/memberships',
     label: 'Memberships',
     icon: (
@@ -204,6 +214,7 @@ export function AdminLayout() {
     if (item.to === '/activity-log') return hasPermission(permissions.residentReportsView)
     if (item.to === '/gate') return hasPermission(permissions.gateEntryManage)
     if (item.to === '/gate-records') return hasPermission(permissions.gateLogsView)
+    if (item.to === '/billing') return hasPermission(permissions.billingView) || hasPermission(permissions.billingManage)
     if (item.to === '/helpdesk')
       return hasPermission(permissions.helpdeskView) || hasPermission(permissions.helpdeskManage) || hasPermission(permissions.helpdeskWork)
     if (item.to === '/communities') return hasPermission(permissions.communitiesView)

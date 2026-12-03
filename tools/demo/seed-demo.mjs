@@ -82,11 +82,16 @@ async function ensureBuilding(t, o, c, code, name) {
   const found = (await api(t, 'GET', `/api/resident/buildings${q({ organizationId: o, communityId: c, search: code })}`)).data.items.find((b) => b.code === code)
   return found ?? (await api(t, 'POST', '/api/resident/buildings', { organizationId: o, communityId: c, code, name })).data
 }
-async function ensureUnit(t, o, c, buildingId, unitNumber, floorNumber, unitTypeId, occupancyStatusId) {
+async function ensureUnit(t, o, c, buildingId, unitNumber, floorNumber, unitTypeId, occupancyStatusId, areaSqFt) {
   const found = (await api(t, 'GET', `/api/resident/units${q({ organizationId: o, communityId: c, search: unitNumber })}`)).data.items.find(
     (u) => u.unitNumber === unitNumber && (u.buildingId ?? null) === (buildingId ?? null),
   )
-  return found ?? (await api(t, 'POST', '/api/resident/units', { organizationId: o, communityId: c, buildingId, unitNumber, floorNumber, unitTypeId, occupancyStatusId })).data
+  const body = { organizationId: o, communityId: c, buildingId, unitNumber, floorNumber, unitTypeId, occupancyStatusId, areaSqFt }
+  if (!found) return (await api(t, 'POST', '/api/resident/units', body)).data
+  // Flats seeded before billing existed get their area (needed for maintenance bills).
+  if (areaSqFt && found.areaSqFt == null)
+    return (await api(t, 'PUT', `/api/resident/units/${found.id}${q({ organizationId: o, communityId: c })}`, { ...body, floorNumber: found.floorNumber, unitTypeId: found.unitTypeId, occupancyStatusId: found.occupancyStatusId })).data
+  return found
 }
 
 // ---------------------------------------------------------------- residents
@@ -125,6 +130,8 @@ out.roles.manager = await ensureRole(admin, 'Community Manager', [
   'GATE_LOGS_VIEW', 'DAILY_HELP_MANAGE', 'GATE_ENTRY_MANAGE',
   // Helpdesk: sees and runs all tickets, and can take tickets themselves.
   'HELPDESK_VIEW', 'HELPDESK_MANAGE', 'HELPDESK_WORK',
+  // Maintenance billing.
+  'BILLING_VIEW', 'BILLING_MANAGE',
 ], allPerms)
 // Maintenance staff (plumber, electrician…): work the helpdesk tickets assigned to them.
 out.roles.technician = await ensureRole(admin, 'Maintenance Staff', ['ORGANIZATIONS_VIEW', 'COMMUNITIES_VIEW', 'BUILDINGS_VIEW', 'UNITS_VIEW', 'HELPDESK_WORK'], allPerms)
@@ -186,11 +193,12 @@ const villas = await ensureBuilding(mgr, O, GD, 'DEMO-VB', 'Villa Block')
 out.buildings = { towerA: towerA.id, towerB: towerB.id, villas: villas.id }
 const apt = unitTypes['Apartment'], villa = unitTypes['Villa'], occ = occupancy['Occupied'], vac = occupancy['Vacant'], maint = occupancy['Under Maintenance']
 const flats = [
-  [H, towerA.id, 'A-101', '1', apt, occ], [H, towerA.id, 'A-102', '1', apt, occ], [H, towerA.id, 'A-201', '2', apt, vac], [H, towerA.id, 'A-202', '2', apt, maint],
-  [H, towerB.id, 'B-101', '1', apt, vac], [H, towerB.id, 'B-102', '1', apt, vac], [H, null, 'CLUBHOUSE-1', 'G', unitTypes['Other'], vac],
-  [GD, villas.id, 'V-01', 'G', villa, occ], [GD, villas.id, 'V-02', 'G', villa, vac],
+  [H, towerA.id, 'A-101', '1', apt, occ, 1200], [H, towerA.id, 'A-102', '1', apt, occ, 1050], [H, towerA.id, 'A-201', '2', apt, vac, 1200], [H, towerA.id, 'A-202', '2', apt, maint, 1050],
+  [H, towerB.id, 'B-101', '1', apt, vac, 950], [H, towerB.id, 'B-102', '1', apt, vac, 950], [H, null, 'CLUBHOUSE-1', 'G', unitTypes['Other'], vac, null],
+  [GD, villas.id, 'V-01', 'G', villa, occ, 2400], [GD, villas.id, 'V-02', 'G', villa, vac, 2400],
 ]
-for (const [c, b, n, f, ty, oc] of flats) out.units[n] = (await ensureUnit(mgr, O, c, b, n, f, ty, oc)).id
+// Last value: area in sq ft (maintenance is billed per sq ft; the clubhouse is not billed).
+for (const [c, b, n, f, ty, oc, area] of flats) out.units[n] = (await ensureUnit(mgr, O, c, b, n, f, ty, oc, area)).id
 log('  ', Object.keys(out.units).join(', '))
 
 log('7. Residents')

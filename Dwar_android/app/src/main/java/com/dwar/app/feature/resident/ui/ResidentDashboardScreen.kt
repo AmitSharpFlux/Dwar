@@ -144,6 +144,7 @@ fun ResidentDashboardScreen(
                                 onVehicles = nav.onVehicles,
                                 onHistory = nav.onHistory,
                                 onHelpdesk = nav.onHelpdesk,
+                                onMaintenance = nav.onMaintenance,
                                 onSos = { sos = true },
                             )
                         },
@@ -332,4 +333,5 @@ data class GateNavigation(
     val onVehicles: () -> Unit,
     val onHistory: () -> Unit,
     val onHelpdesk: () -> Unit = {},
+    val onMaintenance: () -> Unit = {},
 )

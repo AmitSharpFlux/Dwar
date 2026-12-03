@@ -1,5 +1,6 @@
 using Dwar.Resident.Api.Infrastructure.External;
 using Dwar.Resident.Api.Infrastructure.Persistence;
+using Dwar.Resident.Api.Modules.Billing.Services;
 using Dwar.Resident.Api.Modules.Buildings.Repositories;
 using Dwar.Resident.Api.Modules.Buildings.Services;
 using Dwar.Resident.Api.Modules.Email;
@@ -65,6 +66,8 @@ public static class ServiceRegistration
         s.AddScoped<RegistrationEmails>();
         s.AddScoped<HelpdeskService>();
         s.AddHostedService<HelpdeskAutoCloseService>();
+        s.AddScoped<BillingService>();
+        s.AddHostedService<BillingJobsService>();
         s.AddHostedService<EmailWorker>();
         return s;
     }

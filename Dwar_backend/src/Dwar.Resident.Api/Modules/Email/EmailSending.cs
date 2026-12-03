@@ -92,7 +92,8 @@ public sealed class EmailWorker(IServiceScopeFactory scopes, ILogger<EmailWorker
                     scope.ServiceProvider.GetRequiredService<EmailOptions>(),
                     scope.ServiceProvider.GetRequiredService<TimeProvider>(),
                     logger,
-                    stoppingToken
+                    stoppingToken,
+                    scope.ServiceProvider.GetService<Files.Services.IFileStorage>()
                 );
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { }
@@ -109,7 +110,8 @@ public sealed class EmailWorker(IServiceScopeFactory scopes, ILogger<EmailWorker
         EmailOptions options,
         TimeProvider clock,
         ILogger logger,
-        CancellationToken ct
+        CancellationToken ct,
+        Files.Services.IFileStorage? storage = null
     )
     {
         var now = clock.GetUtcNow();
@@ -123,7 +125,7 @@ public sealed class EmailWorker(IServiceScopeFactory scopes, ILogger<EmailWorker
         {
             try
             {
-                await transport.SendAsync(EmailComposer.ToMime(email, options), ct);
+                await transport.SendAsync(EmailComposer.ToMime(email, options, await AttachmentsAsync(db, storage, email, ct)), ct);
                 email.SentAt = clock.GetUtcNow();
                 email.LastError = null;
                 sent++;
@@ -140,6 +142,29 @@ public sealed class EmailWorker(IServiceScopeFactory scopes, ILogger<EmailWorker
             await db.SaveChangesAsync(ct);
         }
         return sent;
+    }
+
+    /// <summary>The email's attached files (name, type, bytes). A missing file fails the send so it is retried.</summary>
+    private static async Task<List<(string Name, string ContentType, byte[] Bytes)>> AttachmentsAsync(
+        Infrastructure.Persistence.ResidentDbContext db,
+        Files.Services.IFileStorage? storage,
+        EmailMessage email,
+        CancellationToken ct
+    )
+    {
+        var result = new List<(string, string, byte[])>();
+        if (string.IsNullOrWhiteSpace(email.AttachmentFileIds) || storage is null)
+            return result;
+        var ids = email.AttachmentFileIds.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(Guid.Parse).ToArray();
+        var files = await db.StoredFiles.AsNoTracking().Where(x => ids.Contains(x.Id)).ToListAsync(ct);
+        foreach (var file in files)
+        {
+            await using var stream = await storage.OpenReadAsync(file.StorageKey, ct) ?? throw new IOException($"Attachment {file.Id} is missing.");
+            using var buffer = new MemoryStream();
+            await stream.CopyToAsync(buffer, ct);
+            result.Add((file.FileName, file.ContentType, buffer.ToArray()));
+        }
+        return result;
     }
 
     private static string MaskAddress(string address)
@@ -204,7 +229,11 @@ public static class EmailComposer
         };
     }
 
-    public static MimeMessage ToMime(EmailMessage email, EmailOptions options)
+    public static MimeMessage ToMime(
+        EmailMessage email,
+        EmailOptions options,
+        IReadOnlyCollection<(string Name, string ContentType, byte[] Bytes)>? attachments = null
+    )
     {
         var message = new MimeMessage();
         message.From.Add(new MailboxAddress(options.FromName, options.FromAddress));
@@ -212,7 +241,10 @@ public static class EmailComposer
         message.Subject = email.Subject;
         // Lets mail servers recognise a retried email as the same one.
         message.MessageId = $"{email.Id:N}@dwar";
-        message.Body = new BodyBuilder { HtmlBody = email.HtmlBody, TextBody = email.TextBody }.ToMessageBody();
+        var body = new BodyBuilder { HtmlBody = email.HtmlBody, TextBody = email.TextBody };
+        foreach (var (name, contentType, bytes) in attachments ?? [])
+            body.Attachments.Add(name, bytes, ContentType.Parse(contentType));
+        message.Body = body.ToMessageBody();
         return message;
     }
 

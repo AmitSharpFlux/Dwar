@@ -6,6 +6,8 @@ import com.dwar.app.core.security.SecureTokenStore
 import com.dwar.app.core.session.SessionStore
 import com.dwar.app.feature.auth.data.AuthRepository
 import com.dwar.app.feature.auth.data.AuthRepositoryImpl
+import com.dwar.app.feature.billing.BillingRepository
+import com.dwar.app.feature.billing.BillingRepositoryImpl
 import com.dwar.app.feature.dropdown.data.DropdownRepository
 import com.dwar.app.feature.dropdown.data.DropdownRepositoryImpl
 import com.dwar.app.feature.files.FilesRepository
@@ -32,6 +34,7 @@ abstract class AppBindingsModule {
     @Binds @Singleton abstract fun dropdownRepository(impl: DropdownRepositoryImpl): DropdownRepository
     @Binds @Singleton abstract fun residentRepository(impl: ResidentRepositoryImpl): ResidentRepository
     @Binds @Singleton abstract fun gateRepository(impl: GateRepositoryImpl): GateRepository
+    @Binds @Singleton abstract fun billingRepository(impl: BillingRepositoryImpl): BillingRepository
     @Binds @Singleton abstract fun helpdeskRepository(impl: HelpdeskRepositoryImpl): HelpdeskRepository
     @Binds @Singleton abstract fun filesRepository(impl: FilesRepositoryImpl): FilesRepository
     @Binds @Singleton abstract fun pushRegistration(impl: FirebasePushRegistration): PushRegistration

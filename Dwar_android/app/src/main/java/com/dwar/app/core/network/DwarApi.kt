@@ -227,4 +227,12 @@ interface DwarApi {
 
     @POST("api/resident/me/helpdesk/tickets/{id}/rate")
     suspend fun rateTicket(@Path("id") id: String, @Body request: RatingRequest): ApiResponse<TicketDetail>
+
+    // ----- Maintenance billing (resident) -----
+
+    @GET("api/resident/me/billing")
+    suspend fun myBilling(): ApiResponse<MyBilling>
+
+    @GET("api/resident/me/billing/bills/{id}")
+    suspend fun myBill(@Path("id") id: String): ApiResponse<BillDetail>
 }

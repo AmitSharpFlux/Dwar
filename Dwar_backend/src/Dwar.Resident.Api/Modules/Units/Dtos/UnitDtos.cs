@@ -11,7 +11,8 @@ public sealed record UnitDto(
     string? FloorNumber,
     Guid UnitTypeId,
     Guid OccupancyStatusId,
-    bool IsActive
+    bool IsActive,
+    decimal? AreaSqFt = null
 );
 
 public sealed class UnitRequest
@@ -34,4 +35,8 @@ public sealed class UnitRequest
 
     [Required]
     public Guid? OccupancyStatusId { get; set; }
+
+    /// <summary>Chargeable area for maintenance billing (sq ft).</summary>
+    [Range(1, 1_000_000)]
+    public decimal? AreaSqFt { get; set; }
 }

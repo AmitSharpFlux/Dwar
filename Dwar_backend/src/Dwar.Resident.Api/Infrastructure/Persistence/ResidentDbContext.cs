@@ -1,5 +1,6 @@
 using Dwar.Resident.Api.Common;
 using Dwar.Resident.Api.Modules.Auditing.Entities;
+using Dwar.Resident.Api.Modules.Billing.Entities;
 using Dwar.Resident.Api.Modules.Buildings.Entities;
 using Dwar.Resident.Api.Modules.Email;
 using Dwar.Resident.Api.Modules.Files.Entities;
@@ -34,6 +35,10 @@ public sealed class ResidentDbContext(DbContextOptions<ResidentDbContext> option
     public DbSet<EmailMessage> EmailMessages => Set<EmailMessage>();
     public DbSet<HelpdeskTicket> HelpdeskTickets => Set<HelpdeskTicket>();
     public DbSet<HelpdeskUpdate> HelpdeskUpdates => Set<HelpdeskUpdate>();
+    public DbSet<BillingSettings> BillingSettings => Set<BillingSettings>();
+    public DbSet<Bill> Bills => Set<Bill>();
+    public DbSet<BillLine> BillLines => Set<BillLine>();
+    public DbSet<BillPayment> BillPayments => Set<BillPayment>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -68,6 +73,7 @@ public sealed class ResidentDbContext(DbContextOptions<ResidentDbContext> option
             e.Property(x => x.BuildingId).HasColumnName("building_id");
             e.Property(x => x.UnitNumber).HasColumnName("unit_number").HasMaxLength(30);
             e.Property(x => x.FloorNumber).HasColumnName("floor_number").HasMaxLength(20);
+            e.Property(x => x.AreaSqFt).HasColumnName("area_sq_ft").HasPrecision(10, 2);
             e.Property(x => x.UnitTypeId).HasColumnName("unit_type_id");
             e.Property(x => x.OccupancyStatusId).HasColumnName("occupancy_status_id");
             e.HasOne(x => x.Building).WithMany().HasForeignKey(x => x.BuildingId).OnDelete(DeleteBehavior.Restrict);
@@ -143,6 +149,7 @@ public sealed class ResidentDbContext(DbContextOptions<ResidentDbContext> option
         GateModel.Configure(b);
         ConfigureFiles(b);
         HelpdeskModel.Configure(b);
+        BillingModel.Configure(b);
     }
 
     private static void ConfigureAudit(ModelBuilder b)
@@ -254,6 +261,7 @@ public sealed class ResidentDbContext(DbContextOptions<ResidentDbContext> option
             e.Property(x => x.Attempts).HasColumnName("attempts").HasDefaultValue(0);
             e.Property(x => x.NextAttemptAt).HasColumnName("next_attempt_at");
             e.Property(x => x.LastError).HasColumnName("last_error").HasMaxLength(2000);
+            e.Property(x => x.AttachmentFileIds).HasColumnName("attachment_file_ids").HasMaxLength(400);
             e.HasIndex(x => new { x.SentAt, x.NextAttemptAt }).HasFilter("sent_at IS NULL").HasDatabaseName("ix_email_messages_pending");
         });
     }

@@ -40,4 +40,10 @@ public static class PermissionCodes
 
     /// <summary>Work on helpdesk tickets assigned to you (maintenance staff): reply, add notes, update status.</summary>
     public const string HelpdeskWork = "HELPDESK_WORK";
+
+    /// <summary>See maintenance bills, payments and dues of the community.</summary>
+    public const string BillingView = "BILLING_VIEW";
+
+    /// <summary>Billing settings, generate and cancel bills, record and void payments, waive late fees.</summary>
+    public const string BillingManage = "BILLING_MANAGE";
 }

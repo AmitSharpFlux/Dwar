@@ -23,6 +23,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.dwar.app.feature.billing.BillScreen
+import com.dwar.app.feature.billing.MaintenanceScreen
 import com.dwar.app.feature.helpdesk.ui.HelpdeskScreen
 import com.dwar.app.feature.helpdesk.ui.NewTicketScreen
 import com.dwar.app.feature.helpdesk.ui.TicketScreen
@@ -67,6 +69,10 @@ private object Routes {
     const val HISTORY = "gate/history"
     const val NOTIFICATIONS = "notifications"
     const val HELPDESK = "helpdesk"
+    const val MAINTENANCE = "maintenance"
+    const val BILL = "maintenance/bill/{id}"
+
+    fun bill(id: String) = "maintenance/bill/$id"
     const val HELPDESK_NEW = "helpdesk/new"
     const val HELPDESK_TICKET = "helpdesk/ticket/{id}"
 
@@ -108,8 +114,13 @@ private fun SignedInNavHost(user: CurrentUser, onLogout: () -> Unit) {
         val intent = (context as? Activity)?.intent
         if (intent?.hasExtra("notificationId") == true) {
             intent.removeExtra("notificationId")
-            val ticketId = intent.getStringExtra("entityId")?.takeIf { intent.getStringExtra("entityType") == "HelpdeskTicket" }
-            if (start == Routes.DASHBOARD) navController.navigate(if (ticketId != null) Routes.ticket(ticketId) else Routes.NOTIFICATIONS)
+            val entityId = intent.getStringExtra("entityId")
+            val target = when (intent.getStringExtra("entityType")) {
+                "HelpdeskTicket" -> entityId?.let(Routes::ticket)
+                "Bill" -> entityId?.let(Routes::bill)
+                else -> null
+            }
+            if (start == Routes.DASHBOARD) navController.navigate(target ?: Routes.NOTIFICATIONS)
         }
     }
     NavHost(navController, startDestination = start) {
@@ -127,6 +138,7 @@ private fun SignedInNavHost(user: CurrentUser, onLogout: () -> Unit) {
                     onVehicles = { navController.navigate(Routes.VEHICLES) },
                     onHistory = { navController.navigate(Routes.HISTORY) },
                     onHelpdesk = { navController.navigate(Routes.HELPDESK) },
+                    onMaintenance = { navController.navigate(Routes.MAINTENANCE) },
                 ),
             )
         }
@@ -160,7 +172,17 @@ private fun SignedInNavHost(user: CurrentUser, onLogout: () -> Unit) {
         composable(Routes.VEHICLES) { VehiclesScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.HISTORY) { VisitorHistoryScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.NOTIFICATIONS) {
-            NotificationsScreen(onBack = { navController.popBackStack() }, onOpenTicket = { navController.navigate(Routes.ticket(it)) })
+            NotificationsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenTicket = { navController.navigate(Routes.ticket(it)) },
+                onOpenBill = { navController.navigate(Routes.bill(it)) },
+            )
+        }
+        composable(Routes.MAINTENANCE) {
+            MaintenanceScreen(onBack = { navController.popBackStack() }, onOpen = { navController.navigate(Routes.bill(it)) })
+        }
+        composable(Routes.BILL, arguments = listOf(navArgument("id") { type = NavType.StringType })) {
+            BillScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.HELPDESK) {
             HelpdeskScreen(

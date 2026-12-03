@@ -8,6 +8,8 @@ export interface Unit {
   unitTypeId: string
   occupancyStatusId: string
   isActive: boolean
+  /** Chargeable area for maintenance billing. */
+  areaSqFt: number | null
 }
 export interface UnitRequest {
   organizationId: string
@@ -17,4 +19,5 @@ export interface UnitRequest {
   floorNumber: string | null
   unitTypeId: string
   occupancyStatusId: string
+  areaSqFt: number | null
 }

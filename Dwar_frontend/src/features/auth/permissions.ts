@@ -47,4 +47,6 @@ export const permissions = {
   helpdeskView: 'HELPDESK_VIEW',
   helpdeskManage: 'HELPDESK_MANAGE',
   helpdeskWork: 'HELPDESK_WORK',
+  billingView: 'BILLING_VIEW',
+  billingManage: 'BILLING_MANAGE',
 } as const

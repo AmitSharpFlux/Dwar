@@ -22,6 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.DoneAll
 import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Receipt
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.People
@@ -97,6 +98,7 @@ fun ResidentGateSection(
     onHistory: () -> Unit,
     onSos: () -> Unit,
     onHelpdesk: () -> Unit = {},
+    onMaintenance: () -> Unit = {},
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         state.waiting.forEach { visit ->
@@ -110,7 +112,10 @@ fun ResidentGateSection(
             QuickAction(Icons.Filled.DirectionsCar, tr("Vehicles"), onVehicles, Modifier.weight(1f))
             QuickAction(Icons.Filled.History, tr("Visitor history"), onHistory, Modifier.weight(1f))
         }
-        QuickAction(Icons.Filled.Build, tr("Helpdesk · complaints"), onHelpdesk, Modifier.fillMaxWidth())
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuickAction(Icons.Filled.Receipt, tr("Maintenance"), onMaintenance, Modifier.weight(1f))
+            QuickAction(Icons.Filled.Build, tr("Helpdesk"), onHelpdesk, Modifier.weight(1f))
+        }
         Button(
             onClick = onSos,
             enabled = !state.isRaisingAlert,
@@ -571,7 +576,12 @@ private fun ListFooter(isLoading: Boolean, error: String?, hasMore: Boolean, onM
 // ---------------------------------------------------------------- notifications
 
 @Composable
-fun NotificationsScreen(onBack: () -> Unit, onOpenTicket: (String) -> Unit = {}, viewModel: NotificationsViewModel = hiltViewModel()) {
+fun NotificationsScreen(
+    onBack: () -> Unit,
+    onOpenTicket: (String) -> Unit = {},
+    onOpenBill: (String) -> Unit = {},
+    viewModel: NotificationsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     GatePage(
@@ -588,6 +598,7 @@ fun NotificationsScreen(onBack: () -> Unit, onOpenTicket: (String) -> Unit = {},
                     Modifier.fillMaxWidth().clickable {
                         viewModel.open(n)
                         if (n.relatedEntityType == "HelpdeskTicket") onOpenTicket(n.relatedEntityId)
+                        if (n.relatedEntityType == "Bill") onOpenBill(n.relatedEntityId)
                     },
                     colors = CardDefaults.cardColors(containerColor = if (unread) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant),
                 ) {

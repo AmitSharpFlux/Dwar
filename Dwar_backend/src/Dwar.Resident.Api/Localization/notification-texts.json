@@ -275,5 +275,121 @@
   "You received this email because you raised a complaint on Dwar.": {
     "mr": "तुम्ही Dwar वर तक्रार नोंदवल्यामुळे तुम्हाला हा ईमेल मिळाला आहे.",
     "hi": "आपको यह ईमेल इसलिए मिला क्योंकि आपने Dwar पर शिकायत की थी."
+  },
+  "Maintenance bill for {{month}} {{year}}": {
+    "mr": "{{month}} {{year}} चे देखभाल बिल",
+    "hi": "{{month}} {{year}} का रखरखाव बिल"
+  },
+  "₹{{amount}} for {{flat}}, due on {{due}}.": {
+    "mr": "{{flat}} साठी ₹{{amount}}, देय दिनांक {{due}}.",
+    "hi": "{{flat}} के लिए ₹{{amount}}, देय तिथि {{due}}."
+  },
+  "Payment received": {
+    "mr": "पेमेंट मिळाले",
+    "hi": "भुगतान प्राप्त हुआ"
+  },
+  "₹{{amount}} received for {{flat}}. Receipt {{receipt}}.": {
+    "mr": "{{flat}} साठी ₹{{amount}} मिळाले. पावती {{receipt}}.",
+    "hi": "{{flat}} के लिए ₹{{amount}} प्राप्त हुए. रसीद {{receipt}}."
+  },
+  "Payment cancelled": {
+    "mr": "पेमेंट रद्द",
+    "hi": "भुगतान रद्द"
+  },
+  "A payment of ₹{{amount}} for {{flat}} was cancelled by the society office. Receipt {{receipt}}.": {
+    "mr": "{{flat}} साठीचे ₹{{amount}} चे पेमेंट सोसायटी कार्यालयाने रद्द केले. पावती {{receipt}}.",
+    "hi": "{{flat}} का ₹{{amount}} का भुगतान सोसाइटी कार्यालय ने रद्द किया. रसीद {{receipt}}."
+  },
+  "Maintenance bill cancelled": {
+    "mr": "देखभाल बिल रद्द",
+    "hi": "रखरखाव बिल रद्द"
+  },
+  "Bill {{number}} for {{flat}} was cancelled.": {
+    "mr": "{{flat}} चे बिल {{number}} रद्द झाले.",
+    "hi": "{{flat}} का बिल {{number}} रद्द हुआ."
+  },
+  "Late fee added": {
+    "mr": "विलंब शुल्क लावले",
+    "hi": "विलंब शुल्क जोड़ा गया"
+  },
+  "A late fee of ₹{{fee}} was added to bill {{number}} for {{flat}}. Now due: ₹{{amount}}.": {
+    "mr": "{{flat}} च्या बिल {{number}} मध्ये ₹{{fee}} विलंब शुल्क जोडले. आता देय: ₹{{amount}}.",
+    "hi": "{{flat}} के बिल {{number}} में ₹{{fee}} विलंब शुल्क जोड़ा गया. अब देय: ₹{{amount}}."
+  },
+  "Maintenance due soon": {
+    "mr": "देखभाल शुल्काची मुदत जवळ",
+    "hi": "रखरखाव शुल्क जल्द देय"
+  },
+  "₹{{amount}} for {{flat}} is due on {{due}}.": {
+    "mr": "{{flat}} साठी ₹{{amount}} {{due}} रोजी देय आहे.",
+    "hi": "{{flat}} के लिए ₹{{amount}} {{due}} को देय है."
+  },
+  "Maintenance overdue": {
+    "mr": "देखभाल शुल्क थकले",
+    "hi": "रखरखाव शुल्क बकाया"
+  },
+  "₹{{amount}} for {{flat}} was due on {{due}}. Please pay as soon as possible.": {
+    "mr": "{{flat}} साठी ₹{{amount}} {{due}} रोजी देय होते. कृपया लवकरात लवकर भरा.",
+    "hi": "{{flat}} के लिए ₹{{amount}} {{due}} को देय था. कृपया जल्द से जल्द भुगतान करें."
+  },
+  "How to pay:": {
+    "mr": "पैसे कसे भरावे:",
+    "hi": "भुगतान कैसे करें:"
+  },
+  "The document is attached to this email as a PDF.": {
+    "mr": "दस्तऐवज या ईमेलसोबत PDF म्हणून जोडला आहे.",
+    "hi": "दस्तावेज़ इस ईमेल के साथ PDF के रूप में संलग्न है."
+  },
+  "You received this email because you live in {{flat}}.": {
+    "mr": "तुम्ही {{flat}} मध्ये राहता म्हणून तुम्हाला हा ईमेल मिळाला आहे.",
+    "hi": "आप {{flat}} में रहते हैं, इसलिए आपको यह ईमेल मिला है."
+  },
+  "January": {
+    "mr": "जानेवारी",
+    "hi": "जनवरी"
+  },
+  "February": {
+    "mr": "फेब्रुवारी",
+    "hi": "फ़रवरी"
+  },
+  "March": {
+    "mr": "मार्च",
+    "hi": "मार्च"
+  },
+  "April": {
+    "mr": "एप्रिल",
+    "hi": "अप्रैल"
+  },
+  "May": {
+    "mr": "मे",
+    "hi": "मई"
+  },
+  "June": {
+    "mr": "जून",
+    "hi": "जून"
+  },
+  "July": {
+    "mr": "जुलै",
+    "hi": "जुलाई"
+  },
+  "August": {
+    "mr": "ऑगस्ट",
+    "hi": "अगस्त"
+  },
+  "September": {
+    "mr": "सप्टेंबर",
+    "hi": "सितंबर"
+  },
+  "October": {
+    "mr": "ऑक्टोबर",
+    "hi": "अक्टूबर"
+  },
+  "November": {
+    "mr": "नोव्हेंबर",
+    "hi": "नवंबर"
+  },
+  "December": {
+    "mr": "डिसेंबर",
+    "hi": "दिसंबर"
   }
 }

@@ -11,6 +11,9 @@ public static class FilePurposes
     public const string ResidentDocument = "RESIDENT_DOCUMENT";
     public const string HelpdeskAttachment = "HELPDESK_ATTACHMENT";
 
+    /// <summary>Bill and receipt PDFs made by the server (never uploaded by users).</summary>
+    public const string BillingDocument = "BILLING_DOCUMENT";
+
     public static readonly HashSet<string> All = [VisitorPhoto, DailyHelpPhoto, ProfilePhoto, ResidentDocument, HelpdeskAttachment];
 
     /// <summary>Photos must be images; documents and helpdesk attachments may also be PDFs.</summary>

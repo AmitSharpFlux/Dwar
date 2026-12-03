@@ -59,6 +59,7 @@ export default function UnitFormPage() {
       buildingId: b,
       unitNumber: String(f.get('unitNumber')),
       floorNumber: String(f.get('floorNumber')) || null,
+      areaSqFt: f.get('areaSqFt') ? Number(f.get('areaSqFt')) : null,
       unitTypeId: t!,
       occupancyStatusId: oc!,
     })
@@ -88,6 +89,20 @@ export default function UnitFormPage() {
         <label className="block text-sm font-medium">
           {tr('Floor')}
           <Input className="mt-2" name="floorNumber" maxLength={20} defaultValue={q.data?.floorNumber ?? ''} />
+        </label>
+        <label className="block text-sm font-medium">
+          {tr('Area (sq ft)')}
+          <Input
+            className="mt-2"
+            name="areaSqFt"
+            type="number"
+            min={1}
+            max={1000000}
+            step="0.01"
+            inputMode="decimal"
+            defaultValue={q.data?.areaSqFt ?? ''}
+          />
+          <span className="mt-1 block text-xs font-normal text-slate-500">{tr('Used for maintenance bills (area × rate per sq ft).')}</span>
         </label>
         <label className="block text-sm font-medium">
           {tr('Unit type')}

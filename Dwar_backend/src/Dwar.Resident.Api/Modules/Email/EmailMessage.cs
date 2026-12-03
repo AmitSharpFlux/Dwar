@@ -22,4 +22,7 @@ public sealed class EmailMessage : AuditableEntity
     public int Attempts { get; set; }
     public DateTimeOffset? NextAttemptAt { get; set; }
     public string? LastError { get; set; }
+
+    /// <summary>Stored files (e.g. a bill or receipt PDF) attached when the email is sent; comma-separated ids.</summary>
+    public string? AttachmentFileIds { get; set; }
 }

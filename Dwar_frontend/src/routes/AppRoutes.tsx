@@ -38,6 +38,8 @@ const UserCreatePage = lazy(() => import('../features/users/pages/UserCreatePage
 const ProfilePage = lazy(() => import('../features/profile/pages/ProfilePage'))
 const GateDeskPage = lazy(() => import('../features/gate/pages/GateDeskPage'))
 const GateRecordsPage = lazy(() => import('../features/gate/pages/GateRecordsPage'))
+const BillingPage = lazy(() => import('../features/billing/pages/BillingPage'))
+const BillPage = lazy(() => import('../features/billing/pages/BillPage'))
 const HelpdeskListPage = lazy(() => import('../features/helpdesk/pages/HelpdeskListPage'))
 const HelpdeskTicketPage = lazy(() => import('../features/helpdesk/pages/HelpdeskTicketPage'))
 const HelpdeskNewTicketPage = lazy(() => import('../features/helpdesk/pages/HelpdeskNewTicketPage'))
@@ -118,6 +120,10 @@ export function AppRoutes() {
             >
               <Route path="/helpdesk" element={<HelpdeskListPage />} />
               <Route path="/helpdesk/:id" element={<HelpdeskTicketPage />} />
+            </Route>
+            <Route element={<PermissionRoute any permissions={[permissions.billingView, permissions.billingManage]} />}>
+              <Route path="/billing" element={<BillingPage />} />
+              <Route path="/billing/bills/:id" element={<BillPage />} />
             </Route>
             <Route element={<PermissionRoute permissions={[permissions.helpdeskManage]} />}>
               <Route path="/helpdesk/new" element={<HelpdeskNewTicketPage />} />

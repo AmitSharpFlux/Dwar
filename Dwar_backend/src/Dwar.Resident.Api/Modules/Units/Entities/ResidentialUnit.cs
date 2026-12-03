@@ -13,4 +13,7 @@ public sealed class ResidentialUnit : AuditableEntity
     public string? FloorNumber { get; set; }
     public Guid UnitTypeId { get; set; }
     public Guid OccupancyStatusId { get; set; }
+
+    /// <summary>Chargeable area in square feet; maintenance = area × the community's rate per sq ft.</summary>
+    public decimal? AreaSqFt { get; set; }
 }
